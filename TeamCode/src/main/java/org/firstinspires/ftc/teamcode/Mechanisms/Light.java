@@ -41,8 +41,8 @@ public class Light {
     boolean shooterReady;
 
     //commands
-    Command cmdOff;
-    Command cmdAuto;
+    public Command cmdOff;
+    public Command cmdAuto;
 
     public Light(Servo l) {
         light = new HwServo(l);

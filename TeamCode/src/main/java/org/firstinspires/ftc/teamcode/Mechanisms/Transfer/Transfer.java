@@ -29,11 +29,11 @@ public class Transfer {
     final double OUT = -2500;
 
     //commands
-    Command cmdStop;
-    Command cmdDeenergise;
-    Command cmdIdle;
-    Command cmdActive;
-    Command cmdOut;
+    public Command cmdStop;
+    public Command cmdDeenergise;
+    public Command cmdIdle;
+    public Command cmdActive;
+    public Command cmdOut;
 
     public Transfer(DcMotorEx m) {
         motor = new HwMotor(m);

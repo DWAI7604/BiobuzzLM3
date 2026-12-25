@@ -23,9 +23,12 @@ public class Controller {
     double kD = 0;
     double kF = 0;
 
+    //bangbang
+    final double BANGBANG_THRESHOLD = 85;
+
     double target;
     double filteredVelocity;
-    double output;
+    public double output;
 
     public Controller(HwMotor motor1, HwMotor motor2) {
         motor1.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -46,7 +49,7 @@ public class Controller {
         pidf.setPIDF(kP, kI, kD, kF);
     }
 
-    public void setVelocity(double t) {
+    public void setTarget(double t) {
         target = t;
         pidf.setSetPoint(t);
     }
@@ -56,13 +59,13 @@ public class Controller {
         kalman.update(getVelocity());
         filteredVelocity = kalman.state();
 
-        //pidf
+        //pidf/bangbang
         pidf.calculate(filteredVelocity);
-        output = pidf.calculate();
 
-        //response
-        motor1.setVelocity(output);
-        motor2.setVelocity(output);
+        if (Math.abs(target - filteredVelocity) > BANGBANG_THRESHOLD)
+            output = Math.signum(target - filteredVelocity);
+        else
+            output = pidf.calculate();
     }
 
     private double getVelocity() {return (motor1.getVelocity() + motor2.getVelocity()) / 2.0;}

@@ -18,12 +18,12 @@ public class Hood {
     //idle position while not shooting
     final double IDLE = 0.8;
 
-    //target postion to know when hood is ready
+    //target position to know when hood is ready
     double target;
 
     //commands
-    Command cmdIdle;
-    Command cmdActive;
+    public Command cmdIdle;
+    public Command cmdActive;
 
     public Hood(Servo s) {
         servo = new HwServo(s);

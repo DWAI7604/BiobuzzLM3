@@ -13,8 +13,6 @@ public class Turret {
     HwServo servo2;
     public HwServo[] servos() {return new HwServo[] {servo1, servo2};}
 
-    Turret servos;
-
     //servo ranges
     final double MIN_RANGE = 0.0;
     final double MAX_RANGE = 1.0;
@@ -22,7 +20,6 @@ public class Turret {
     //turret physical variables
     final double MIN_ANGLE = -230;
     final double MAX_ANGLE = 230;
-    final double RANGE = MAX_ANGLE - MIN_ANGLE;
 
     //for turret wrapping management
     double lastAngle;
@@ -48,7 +45,6 @@ public class Turret {
         servo2.setPosition(p);
     }
 
-    public double positionToAngle(double p) {return (p - 0.5) * RANGE;}
     public double getPosition() {return servo1.getPosition();}
     public double getAngle() {return lastAngle;}
 

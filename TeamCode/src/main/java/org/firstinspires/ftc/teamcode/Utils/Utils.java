@@ -99,6 +99,7 @@ public class Utils {
 
     }
 
+    public static double wrap(double a,double b, double c){return Math.max(a,Math.min(b,c));}
     //Depollinator Variables
     public static DepollinatorElder.Mode depollinatorMode = null;
 }

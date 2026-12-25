@@ -118,10 +118,10 @@ public class Intake {
     }
 
     private void lerpVelocity(double start, double end, double time) { //lerps the velocity of the motor to profile the motion
-        if (!(motor.getFilteredVelocity() > end - 100 && motor.getFilteredVelocity() < end + 100) && !LERPING) {
+        if (!(Math.abs(motor.getFilteredVelocity() - end) < 100) && !LERPING) {
             lerpTimer.reset();
             LERPING = true;
-        } else if (motor.getFilteredVelocity() > end - 100 && motor.getFilteredVelocity() < end + 100)
+        } else if (Math.abs(motor.getFilteredVelocity() - end) < 100)
             LERPING = false;
 
         if (LERPING)

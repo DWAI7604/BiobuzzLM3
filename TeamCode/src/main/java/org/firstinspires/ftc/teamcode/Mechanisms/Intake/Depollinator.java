@@ -6,8 +6,6 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.teamcode.MechanismsEldest.Intake.DepollinatorElder;
-import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 
 public class Depollinator {

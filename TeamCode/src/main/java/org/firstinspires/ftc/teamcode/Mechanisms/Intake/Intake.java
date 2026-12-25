@@ -5,8 +5,10 @@ import static com.pedropathing.utils.Utils.lerp;
 
 import com.pedropathing.ivy.Command;
 import com.pedropathing.utils.Timer;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.seattlesolvers.solverslib.controller.PIDFController;
 
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 
@@ -15,8 +17,11 @@ import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 public class Intake {
     HwMotor motor;
     public HwMotor motor() {return motor;}
+
     Timer timer;
     Timer lerpTimer;
+
+    PIDFController pidf;
 
     public enum Mode {
         STOPPED,
@@ -29,52 +34,64 @@ public class Intake {
 
     boolean LERPING = false;
 
-    double startPower;
+    double start;
     double startTarget;
     double startLerp;
     double endLerp;
     double target;
 
-    final double DEENEGISE_POWER = -0.0001;
-    final double IN_POWER = 1;
-    final double OUT_POWER = -1;
+    final double DEENEGISE = 0.0001;
+    final double IN = 2500;
+    final double OUT = -2500;
     final double OUT_TIME = 0.75;
+
+    //commands
+    public Command cmdStop;
+    public Command cmdDeenergise;
+    public Command cmdIn;
+    public Command cmdOut;
 
     public Intake(DcMotorEx m) {
         motor = new HwMotor(m);
         motor.setDirection(DcMotorSimple.Direction.REVERSE);
+        motor.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
 
         timer = new Timer();
 
+        pidf = new PIDFController(1, 0, 0, 0);
+
         //commands
-        cmdStop = instant(stop);
-        cmdDeenergise = instant(deenergise);
-        cmdIn = instant(in);
-        cmdOut = instant(out);
+        cmdStop = instant(this::stop);
+        cmdDeenergise = instant(this::deenergise);
+        cmdIn = instant(this::in);
+        cmdOut = instant(this::out);
     }
 
-    private double getModePower(Mode m) { //finds the corresponding power to each mode
-        //stupidest most dumb possible way to find the power
+    private double getModeVelocity(Mode m) { //finds the corresponding velocity to each mode
+        //stupidest most dumb possible way to find the velocity
         //binary search based on the lengths of the name of the enum
         return m.toString().length() < 4 ?
-                (m.toString().length() < 3 ? IN_POWER : OUT_POWER)
-                : (m.toString().length() > 7 ? DEENEGISE_POWER : 0);
+                (m.toString().length() < 3 ? IN : OUT)
+                : (m.toString().length() > 7 ? DEENEGISE : 0);
     }
 
     private void lerpTo(Mode m) { //finds vars to spend the right amount of time lerping, sets mode and resets timer to initiate the lerp
         startMode = mode;
-        startPower = motor.getPower();
-        startTarget = getModePower(mode);
+        start = motor.getFilteredVelocity();
+        startTarget = getModeVelocity(mode);
 
         setMode(m);
 
-        target = getModePower(m);
-        startLerp = Math.abs(startPower - target) / 2.0;
+        target = getModeVelocity(m);
+        startLerp = Math.abs(start - target) / 2.0;
         endLerp = Math.abs(target - startTarget) / 2.0;
         timer.reset();
     }
 
     public void update() { //called every loop, facilitates motion profile
+        motor.updateFilter();
+        pidf.calculate(motor().getFilteredVelocity());
+
         switch (mode) {
             case STOPPED:
                 motor.stop();
@@ -84,27 +101,31 @@ public class Intake {
 
             case IN:
                 if (timer.seconds() < startLerp)
-                    lerpPower(startPower, IN_POWER, startLerp);
+                    lerpVelocity(start, IN, startLerp);
+                else {
+                    pidf.setSetPoint(IN);
+                    motor.setVelocity(pidf.calculate());
+                }
 
             case OUT:
                 if (timer.seconds() < startLerp)
-                    lerpPower(startPower, OUT_POWER, startLerp);
+                    lerpVelocity(start, OUT, startLerp);
                 else if (timer.seconds() >= startLerp + OUT_TIME)
-                    lerpPower(OUT_POWER, startTarget, endLerp);
+                    lerpVelocity(OUT, startTarget, endLerp);
                 if (timer.seconds() >= startLerp + OUT_TIME + endLerp)
                     setMode(startMode);
         }
     }
 
-    private void lerpPower(double start, double end, double time) { //lerps the power of the motor to profile the motion
-        if (motor.getPower() != end && !LERPING) {
+    private void lerpVelocity(double start, double end, double time) { //lerps the velocity of the motor to profile the motion
+        if (!(motor.getFilteredVelocity() > end - 100 && motor.getFilteredVelocity() < end + 100) && !LERPING) {
             lerpTimer.reset();
             LERPING = true;
-        } else if (motor.getPower() == end)
+        } else if (motor.getFilteredVelocity() > end - 100 && motor.getFilteredVelocity() < end + 100)
             LERPING = false;
 
         if (LERPING)
-            motor.setPower(lerp(start, end, lerpTimer.seconds() / time));
+            motor.setVelocity(lerp(start, end, lerpTimer.seconds() / time));
     }
 
     public void setMode(Mode m) {mode = m;}
@@ -113,15 +134,4 @@ public class Intake {
     public void deenergise() {setMode(Mode.DEENERGISED);}
     public void in() {lerpTo(Mode.IN);}
     public void out() {lerpTo(Mode.OUT);}
-
-    //commands
-    public Command cmdStop;
-    public Command cmdDeenergise;
-    public Command cmdIn;
-    public Command cmdOut;
-
-    private Runnable stop = () -> stop();
-    private Runnable deenergise = () -> deenergise();
-    private Runnable in = () -> in();
-    private Runnable out = () -> out();
 }

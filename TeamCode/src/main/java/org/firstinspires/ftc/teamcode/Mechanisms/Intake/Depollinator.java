@@ -33,6 +33,10 @@ public class Depollinator {
     //target position for controlled mode
     double target;
 
+    //commands
+    public Command cmdLower;
+    public Command cmdRaise;
+
     public Depollinator(Servo s) {
         servo = new HwServo(s);
         servo.setRange(MIN_RANGE, MAX_RANGE);
@@ -43,8 +47,8 @@ public class Depollinator {
         setMode(Mode.RAISED);
 
         //commands
-        cmdLower = instant(lower);
-        cmdRaise = instant(raise);
+        cmdLower = instant(this::lower);
+        cmdRaise = instant(this::raise);
     }
 
     public void update() {
@@ -65,10 +69,4 @@ public class Depollinator {
     public void raise() {setMode(Mode.RAISED);}
 
     public void toggle() {setMode(mode == Mode.LOWERED ? Mode.RAISED : Mode.LOWERED);}
-
-    //commands
-    public Command cmdLower;
-    public Command cmdRaise;
-    private Runnable lower = () -> setMode(Mode.LOWERED);
-    private Runnable raise = () -> setMode(Mode.RAISED);
 }

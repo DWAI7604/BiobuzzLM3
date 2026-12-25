@@ -1,0 +1,85 @@
+package org.firstinspires.ftc.teamcode.Mechanisms.Transfer;
+
+import static com.pedropathing.ivy.commands.Commands.instant;
+
+import com.pedropathing.ivy.Command;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.seattlesolvers.solverslib.controller.PIDFController;
+
+import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
+
+public class Transfer {
+    HwMotor motor;
+    public HwMotor motor() {return motor;}
+
+    PIDFController pidf;
+
+    public enum Mode {
+        STOPPED,
+        DEENERGISED,
+        IDLE,
+        ACTIVE,
+        OUT
+    }
+    Mode mode;
+
+    final double IDLE = 1000;
+    final double ACTIVE = 1800;
+    final double OUT = -2500;
+
+    //commands
+    Command cmdStop;
+    Command cmdDeenergise;
+    Command cmdIdle;
+    Command cmdActive;
+    Command cmdOut;
+
+    public Transfer(DcMotorEx m) {
+        motor = new HwMotor(m);
+        motor.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        motor.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        pidf = new PIDFController(1, 0, 0, 0);
+
+        //commands
+        cmdStop = instant(this::stop);
+        cmdDeenergise = instant(this::deenergise);
+        cmdIdle = instant(this::idle);
+        cmdActive = instant(this::active);
+        cmdOut = instant(this::out);
+    }
+
+    public void update() {
+        motor.updateFilter();
+        pidf.calculate(motor().getFilteredVelocity());
+
+        switch (mode) {
+            case STOPPED:
+                motor.stop();
+
+            case DEENERGISED:
+                motor.deenergise();
+
+            case IDLE:
+                pidf.setSetPoint(IDLE);
+                motor.setVelocity(pidf.calculate());
+
+            case ACTIVE:
+                pidf.setSetPoint(ACTIVE);
+                motor.setVelocity(pidf.calculate());
+
+            case OUT:
+                pidf.setSetPoint(OUT);
+                motor.setVelocity(pidf.calculate());
+        }
+    }
+
+    public void setMode(Mode m) {mode = m;}
+
+    public void stop() {setMode(Mode.STOPPED);}
+    public void deenergise() {setMode(Mode.DEENERGISED);}
+    public void idle() {setMode(Mode.IDLE);}
+    public void active() {setMode(Mode.ACTIVE);}
+    public void out() {setMode(Mode.OUT);}
+}

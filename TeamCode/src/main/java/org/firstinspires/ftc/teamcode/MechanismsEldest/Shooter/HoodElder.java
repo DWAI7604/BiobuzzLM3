@@ -1,13 +1,11 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
+package org.firstinspires.ftc.teamcode.MechanismsEldest.Shooter;
 
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 
-import java.util.OptionalDouble;
-
-public class Hood {
+public class HoodElder {
     private static double MIN = 0.6;
     private static double MAX = 0.95;
     private final static double IDLE_POSITION = 0.75;
@@ -16,7 +14,7 @@ public class Hood {
     public Command cmdIdleHood;
     public Command cmdSetHood;
 
-    public Hood(Servo h){
+    public HoodElder(Servo h){
         //Passed Servo
         hood = new HwServo(h);
 

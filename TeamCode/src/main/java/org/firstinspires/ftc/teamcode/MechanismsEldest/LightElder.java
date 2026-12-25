@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Mechanisms;
+package org.firstinspires.ftc.teamcode.MechanismsEldest;
 
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -6,7 +6,7 @@ import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 
 import com.pedropathing.utils.Timer;
 
-public class Light {
+public class LightElder {
     public enum Mode {
         AUTO,
         FULL,
@@ -33,7 +33,7 @@ public class Light {
     HwServo light;
     Timer timer;
 
-    public Light(Servo s) {
+    public LightElder(Servo s) {
         light = new HwServo(s);
         light.setRange(MIN, MAX);
 

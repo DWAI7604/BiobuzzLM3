@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.Taker;
+package org.firstinspires.ftc.teamcode.MechanismsEldest.Intake;
 
 import static com.pedropathing.ivy.commands.Commands.instant;
 
@@ -6,10 +6,9 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 
-public class Depollinator {
+public class DepollinatorElder {
     public enum Mode {
         RAISE,
         LOWER,
@@ -27,7 +26,7 @@ public class Depollinator {
     HwServo depollinator;
     Timer jiggleTimer;
 
-    public Depollinator(Servo d) {
+    public DepollinatorElder(Servo d) {
         depollinator = new HwServo(d);
         depollinator.setRange(MIN,MAX);
         jiggleTimer = new Timer();

@@ -1,16 +1,14 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
+package org.firstinspires.ftc.teamcode.MechanismsEldest.Transfer;
 
 import static com.pedropathing.ivy.commands.Commands.instant;
 
 import com.pedropathing.ivy.Command;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 
-public class Transfer {
+public class TransferElder {
     public enum Mode {
         IDLE,
         ACTIVE,
@@ -28,7 +26,7 @@ public class Transfer {
     public Command cmdActive;
     Mode mode = Mode.STOPPED;
 
-    public Transfer(HardwareMap hardwareMap){
+    public TransferElder(HardwareMap hardwareMap){
         transfer = new HwMotor(hardwareMap.get(DcMotorEx.class, "transfer"));
     }
 

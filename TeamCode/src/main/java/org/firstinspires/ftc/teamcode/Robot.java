@@ -1,12 +1,10 @@
 package org.firstinspires.ftc.teamcode;
 
 import static com.pedropathing.ivy.commands.Commands.waitMs;
-import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.CommandBuilder;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
@@ -14,15 +12,11 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.Mechanisms.Drivetrain;
-import org.firstinspires.ftc.teamcode.Mechanisms.Light;
-import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Flywheel;
-import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Shooter;
-import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Transfer;
-import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Depollinator;
-import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Taker;
-import org.firstinspires.ftc.teamcode.Tests.LM2Testing;
-import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
+import org.firstinspires.ftc.teamcode.MechanismsEldest.Drivetrain;
+import org.firstinspires.ftc.teamcode.MechanismsEldest.LightElder;
+import org.firstinspires.ftc.teamcode.MechanismsEldest.Shooter.ShooterElder;
+import org.firstinspires.ftc.teamcode.MechanismsEldest.Intake.DepollinatorElder;
+import org.firstinspires.ftc.teamcode.MechanismsEldest.Intake.IntakeElder;
 import org.firstinspires.ftc.teamcode.Utils.OpModeStorage;
 import org.firstinspires.ftc.teamcode.Utils.Utils;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -37,11 +31,11 @@ public class Robot {
     public Follower follower;
 
     //Mechanisms
-    public Shooter shooter;
-    public Taker taker;
-    public Depollinator depollinator;
+    public ShooterElder shooterElder;
+    public IntakeElder intakeElder;
+    public DepollinatorElder depollinatorElder;
     Drivetrain drivetrain;
-    Light light;
+    LightElder light;
 
     //Timer
     Timer runtime;
@@ -57,11 +51,11 @@ public class Robot {
         follower = Constants.create(hardwareMap);
 
         //Mechanisms
-        shooter = new Shooter(follower,hardwareMap,telemetry);
-        taker = new Taker(hardwareMap.get(DcMotorEx.class, "taker"));
-        depollinator = new Depollinator(hardwareMap.get(Servo.class,"depollinator"));
+        shooterElder = new ShooterElder(follower,hardwareMap,telemetry);
+        intakeElder = new IntakeElder(hardwareMap.get(DcMotorEx.class, "taker"));
+        depollinatorElder = new DepollinatorElder(hardwareMap.get(Servo.class,"depollinator"));
         drivetrain = new Drivetrain(follower, gamepad1,telemetry);
-        light = new Light(hardwareMap.get(Servo.class,"light"));
+        light = new LightElder(hardwareMap.get(Servo.class,"light"));
         //Timer
         runtime = new Timer();
     }
@@ -69,14 +63,14 @@ public class Robot {
     public void start(){
         runtime.reset();
 
-        depollinator.setMode(Depollinator.Mode.LOWER);
-        depollinator.update();
+        depollinatorElder.setMode(DepollinatorElder.Mode.LOWER);
+        depollinatorElder.update();
 
-        taker.setMode(Taker.Mode.IN);
-        taker.update();
+        intakeElder.setMode(IntakeElder.Mode.IN);
+        intakeElder.update();
 
-        shooter.setMode(Shooter.Mode.IDLE);
-        shooter.update();
+        shooterElder.setMode(ShooterElder.Mode.IDLE);
+        shooterElder.update();
 
         loadPose();
         follower.update();
@@ -87,25 +81,25 @@ public class Robot {
     public void autoStart(){
         runtime.reset();
 
-        depollinator.setMode(Depollinator.Mode.RAISE);
-        depollinator.update();
+        depollinatorElder.setMode(DepollinatorElder.Mode.RAISE);
+        depollinatorElder.update();
 
-        taker.setMode(Taker.Mode.IN);
-        taker.update();
+        intakeElder.setMode(IntakeElder.Mode.IN);
+        intakeElder.update();
 
-        shooter.setMode(Shooter.Mode.IDLE);
-        shooter.update();
+        shooterElder.setMode(ShooterElder.Mode.IDLE);
+        shooterElder.update();
     }
 
     public void stop(){
-        depollinator.setMode(Depollinator.Mode.RAISE);
-        depollinator.update();
+        depollinatorElder.setMode(DepollinatorElder.Mode.RAISE);
+        depollinatorElder.update();
 
-        shooter.setMode(Shooter.Mode.IDLE);
-        shooter.update();
+        shooterElder.setMode(ShooterElder.Mode.IDLE);
+        shooterElder.update();
 
-        taker.setMode(Taker.Mode.NULL);
-        taker.update();
+        intakeElder.setMode(IntakeElder.Mode.NULL);
+        intakeElder.update();
 
         follower.hold(follower.pose());
         savePose();
@@ -117,16 +111,16 @@ public class Robot {
         drivetrain.loop();
 
         taker();
-        taker.update();
+        intakeElder.update();
 
         depollinatorControl();
-        depollinator.update();
+        depollinatorElder.update();
 
         shooterControl();
-        shooter.update();
+        shooterElder.update();
 
         lightControl();
-        light.SHOOTER_READY = shooter.isReady;
+        light.SHOOTER_READY = shooterElder.isReady;
         light.update();
 
         telemetry.addData("Calced Target: ", Utils.getFlywheelTarget());
@@ -139,11 +133,11 @@ public class Robot {
     public void autoLoop(){
         drivetrain.positionUpdate();
 
-        taker.update();
+        intakeElder.update();
 
-        depollinator.update();
+        depollinatorElder.update();
 
-        shooter.update();
+        shooterElder.update();
 
         light.update();
 
@@ -160,44 +154,44 @@ public class Robot {
         }
         if (singlePlayer) {
             if (gamepad1.rightBumperWasPressed()) {
-                taker.intake();
+                intakeElder.intake();
             } else if (gamepad1.leftBumperWasPressed()) {
-                taker.outtake();
+                intakeElder.outtake();
             } else if (gamepad1.xWasPressed()) {
-                taker.nulltake();
+                intakeElder.nulltake();
             }
         } else {
             if (gamepad2.right_trigger_pressed && gamepad2.left_trigger_pressed) {
-                shooter.setMode(Shooter.Mode.FLUSH);
-                taker.outtake();
+                shooterElder.setMode(ShooterElder.Mode.FLUSH);
+                intakeElder.outtake();
             } else if (gamepad2.right_trigger_pressed) {
-                taker.intake();
+                intakeElder.intake();
             } else if (gamepad2.left_trigger_pressed) {
-                taker.outtake();
+                intakeElder.outtake();
             } else {
-                taker.nulltake();
+                intakeElder.nulltake();
             }
         }
     }
 
     private void depollinatorControl() {
         if (gamepad1.yWasPressed()) {
-            depollinator.toggle();
+            depollinatorElder.toggle();
         }
     }
 
     private void shooterControl(){
         if (!(gamepad2.right_trigger_pressed && gamepad2.left_trigger_pressed)) {
             if (runtime.seconds() < 0.1) {
-                shooter.setMode(Shooter.Mode.SHOOTING);
+                shooterElder.setMode(ShooterElder.Mode.SHOOTING);
             } else if (gamepad1.right_trigger < 0.12) {
                 if (gamepad1.left_trigger > 0.12) {
-                    shooter.setMode(Shooter.Mode.ACTIVE);
+                    shooterElder.setMode(ShooterElder.Mode.ACTIVE);
                 } else if (gamepad1.left_trigger < 0.12) {
-                    shooter.setMode(Shooter.Mode.IDLE);
+                    shooterElder.setMode(ShooterElder.Mode.IDLE);
                 }
             } else {
-                shooter.setMode(Shooter.Mode.SHOOTING);
+                shooterElder.setMode(ShooterElder.Mode.SHOOTING);
             }
 
         }
@@ -205,11 +199,11 @@ public class Robot {
 
     public void lightControl() {
         if (gamepad2.aWasPressed()) {
-            light.setMode(Light.Mode.SHOOTER_RESPONSE);
+            light.setMode(LightElder.Mode.SHOOTER_RESPONSE);
         } else if (gamepad2.xWasPressed()) {
-            light.setMode(Light.Mode.ENDGAME);
+            light.setMode(LightElder.Mode.ENDGAME);
         } else if (gamepad2.bWasPressed()) {
-            light.setMode(Light.Mode.OFF);
+            light.setMode(LightElder.Mode.OFF);
         }
     }
 
@@ -224,34 +218,34 @@ public class Robot {
 
     public void commands(){
         cmdStart = sequential(
-                shooter.cmdIdle,
-                taker.cmdNulltake,
-                depollinator.cmdRaise
+                shooterElder.cmdIdle,
+                intakeElder.cmdNulltake,
+                depollinatorElder.cmdRaise
                 );
 
         cmdStop = sequential(
-                shooter.cmdStop,
-                taker.cmdStop,
-                depollinator.cmdRaise
+                shooterElder.cmdStop,
+                intakeElder.cmdStop,
+                depollinatorElder.cmdRaise
         );
 
-        cmdRaiseDepollinator = depollinator.cmdRaise;
+        cmdRaiseDepollinator = depollinatorElder.cmdRaise;
 
-        cmdLowerDepollinator = depollinator.cmdLower;
+        cmdLowerDepollinator = depollinatorElder.cmdLower;
 
         cmdShoot = sequential(
-                shooter.cmdActive,
+                shooterElder.cmdActive,
                 waitMs(1000),
-                shooter.cmdShooting,
+                shooterElder.cmdShooting,
                 waitMs(1000),
-                shooter.cmdIdle
+                shooterElder.cmdIdle
         );
 
-        cmdIntake = taker.cmdIntake;
+        cmdIntake = intakeElder.cmdIntake;
 
-        cmdOuttake = taker.cmdOuttake;
+        cmdOuttake = intakeElder.cmdOuttake;
 
-        cmdNulltake = taker.cmdNulltake;
+        cmdNulltake = intakeElder.cmdNulltake;
 
     }
 }

@@ -1,35 +1,34 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
+package org.firstinspires.ftc.teamcode.MechanismsEldest.Shooter;
 
 import static com.pedropathing.ivy.commands.Commands.instant;
 
 import com.pedropathing.ivy.Command;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 
-public class Turret {
+public class TurretElder {
     HwServo turretRight;
     HwServo turretLeft;
-    Turret turret;
+    TurretElder turretElder;
     private double lastPosition = 0.0;
 
     private final static double MIN = 0.0;
     private final static double MAX = 1.0;
     public Command cmdIdle;
 
-    public Turret(HwServo tr, HwServo tl){
+    public TurretElder(HwServo tr, HwServo tl){
         turretRight = tr;
         turretLeft = tl;
     }
 
-    public Turret(HardwareMap hardwareMap) {
+    public TurretElder(HardwareMap hardwareMap) {
         turretLeft = new HwServo(hardwareMap.get(Servo.class, "turretLeft"));
         turretRight = new HwServo(hardwareMap.get(Servo.class, "turretRight"));
 
-        turret = new Turret(turretRight, turretLeft);
-        turret.setRange(MIN, MAX);
+        turretElder = new TurretElder(turretRight, turretLeft);
+        turretElder.setRange(MIN, MAX);
 
         commands();
     }

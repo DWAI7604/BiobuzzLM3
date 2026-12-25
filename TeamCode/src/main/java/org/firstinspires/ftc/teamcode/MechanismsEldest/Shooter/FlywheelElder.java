@@ -1,22 +1,21 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
+package org.firstinspires.ftc.teamcode.MechanismsEldest.Shooter;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
-import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 import org.firstinspires.ftc.teamcode.Utils.Utils;
 
-public class Flywheel{
+public class FlywheelElder {
 
-    Flywheel flywheel;
+    FlywheelElder flywheelElder;
     public HwMotor flywheelFore;
     public HwMotor flywheelRear;
-    FlywheelController controller;
+    FlywheelControllerElder controller;
     Telemetry telemetry;
 
     private final static double OUTTAKE_VELOCITY = 1000.0;
@@ -39,40 +38,40 @@ public class Flywheel{
     }
     private Mode mode = Mode.STOPPED;
 
-    public Flywheel(HwMotor ff, HwMotor fr) {
+    public FlywheelElder(HwMotor ff, HwMotor fr) {
         flywheelFore = ff;
         flywheelRear = fr;
     }
 
-    public Flywheel(HardwareMap hardwareMap) {
+    public FlywheelElder(HardwareMap hardwareMap) {
 
         flywheelFore = new HwMotor(hardwareMap.get(DcMotorEx.class, "flywheelFore"));
         flywheelRear = new HwMotor(hardwareMap.get(DcMotorEx.class, "flywheelRear"));
 
-        flywheel = new Flywheel(flywheelFore, flywheelRear);
-        flywheel.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
-        flywheel.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
-        flywheel.setEncoderMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        flywheel.reset();
+        flywheelElder = new FlywheelElder(flywheelFore, flywheelRear);
+        flywheelElder.setDirections(DcMotorSimple.Direction.FORWARD, DcMotorSimple.Direction.REVERSE);
+        flywheelElder.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
+        flywheelElder.setEncoderMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        flywheelElder.reset();
 
         //flywheel.setPIDF(0.6, 1, 0.1, 14.4);
 
-        controller = new FlywheelController();
+        controller = new FlywheelControllerElder();
     }
 
     public void update() {
-        controller.updateFilter(flywheel.getVelocity());
+        controller.updateFilter(flywheelElder.getVelocity());
         error = targetVelocity - controller.getFilteredVelocity();
 
         switch (mode) {
-            case STOPPED -> flywheel.stop();
-            case DEENERGISED -> flywheel.deenergise();
-            case IDLE -> flywheel.setVelocity(IDLE_VELOCITY);
+            case STOPPED -> flywheelElder.stop();
+            case DEENERGISED -> flywheelElder.deenergise();
+            case IDLE -> flywheelElder.setVelocity(IDLE_VELOCITY);
             case TRACKING -> {
                 targetVelocity = Utils.getFlywheelTarget();
-                flywheel.setVelocity(targetVelocity);
+                flywheelElder.setVelocity(targetVelocity);
             }
-            case CONTROL -> flywheel.setVelocity(targetVelocity);
+            case CONTROL -> flywheelElder.setVelocity(targetVelocity);
         }
     }
     public void setTargetVelocity(double tv) {targetVelocity = tv;}

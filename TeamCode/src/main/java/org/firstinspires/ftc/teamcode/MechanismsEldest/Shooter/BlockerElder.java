@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
+package org.firstinspires.ftc.teamcode.MechanismsEldest.Shooter;
 
 import static com.pedropathing.ivy.commands.Commands.instant;
 
@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 
-public class Blocker {
+public class BlockerElder {
     private final static double MIN = 0.65;
     private final static double MAX = 0.73;
     private final static double RAISED_POSITION = 1.0;
@@ -16,7 +16,7 @@ public class Blocker {
     public Command cmdLower;
     public Command cmdRaise;
 
-    public Blocker(Servo b){
+    public BlockerElder(Servo b){
         blocker = new HwServo(b);
         blocker.setRange(MIN, MAX);
     }

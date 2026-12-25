@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.Tests;
 
-import static org.firstinspires.ftc.teamcode.Mechanisms.Drivetrain.l;
+import static org.firstinspires.ftc.teamcode.MechanismsEldest.Drivetrain.l;
 
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
@@ -13,17 +13,15 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
-import org.firstinspires.ftc.teamcode.Mechanisms.Light;
-import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Blocker;
-import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Flywheel;
-import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Hood;
-import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Shooter;
-import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Transfer;
-import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Turret;
-import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Depollinator;
-import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Taker;
-import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
-import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
+import org.firstinspires.ftc.teamcode.MechanismsEldest.LightElder;
+import org.firstinspires.ftc.teamcode.MechanismsEldest.Shooter.BlockerElder;
+import org.firstinspires.ftc.teamcode.MechanismsEldest.Shooter.FlywheelElder;
+import org.firstinspires.ftc.teamcode.MechanismsEldest.Shooter.HoodElder;
+import org.firstinspires.ftc.teamcode.MechanismsEldest.Shooter.ShooterElder;
+import org.firstinspires.ftc.teamcode.MechanismsEldest.Transfer.TransferElder;
+import org.firstinspires.ftc.teamcode.MechanismsEldest.Shooter.TurretElder;
+import org.firstinspires.ftc.teamcode.MechanismsEldest.Intake.DepollinatorElder;
+import org.firstinspires.ftc.teamcode.MechanismsEldest.Intake.IntakeElder;
 import org.firstinspires.ftc.teamcode.Utils.Utils;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -34,15 +32,15 @@ public class LM2Testing {
     Gamepad gamepad2;
     Telemetry telemetry;
 
-    Blocker blocker;
-    Transfer transfer;
-    Taker taker;
-    Turret turret;
-    Flywheel flywheel;
-    Hood hood;
-    Depollinator depollinator;
-    Light light;
-    Shooter shooter;
+    BlockerElder blockerElder;
+    TransferElder transferElder;
+    IntakeElder intakeElder;
+    TurretElder turretElder;
+    FlywheelElder flywheelElder;
+    HoodElder hoodElder;
+    DepollinatorElder depollinatorElder;
+    LightElder light;
+    ShooterElder shooterElder;
 
     boolean TUNING_PIDF = false;
 
@@ -56,26 +54,26 @@ public class LM2Testing {
 
         follower = Constants.create(hardwareMap);
 
-        blocker = new Blocker(hardwareMap.get(Servo.class, "blocker"));
-        transfer = new Transfer(hardwareMap);
-        turret = new Turret(hardwareMap);
-        taker = new Taker(hardwareMap.get(DcMotorEx.class, "taker"));
-        flywheel = new Flywheel(hwMap);
+        blockerElder = new BlockerElder(hardwareMap.get(Servo.class, "blocker"));
+        transferElder = new TransferElder(hardwareMap);
+        turretElder = new TurretElder(hardwareMap);
+        intakeElder = new IntakeElder(hardwareMap.get(DcMotorEx.class, "taker"));
+        flywheelElder = new FlywheelElder(hwMap);
 
-        hood = new Hood(hardwareMap.get(Servo.class, "hood"));
-        depollinator = new Depollinator(hardwareMap.get(Servo.class, "depollinator"));
-        light = new Light(hardwareMap.get(Servo.class, "light"));
+        hoodElder = new HoodElder(hardwareMap.get(Servo.class, "hood"));
+        depollinatorElder = new DepollinatorElder(hardwareMap.get(Servo.class, "depollinator"));
+        light = new LightElder(hardwareMap.get(Servo.class, "light"));
 
-        flywheel.setMode(Flywheel.Mode.CONTROL);
-        blocker.lower();
-        transfer.setMode(Transfer.Mode.IDLE);
-        depollinator.setMode(Depollinator.Mode.CONTROL);
-        depollinator.servo().setPosition(0);
-        hood.setPosition(0.58);
-        shooter = new Shooter(follower, hardwareMap, tlm);
-        flywheel.setTargetVelocity(2010);
+        flywheelElder.setMode(FlywheelElder.Mode.CONTROL);
+        blockerElder.lower();
+        transferElder.setMode(TransferElder.Mode.IDLE);
+        depollinatorElder.setMode(DepollinatorElder.Mode.CONTROL);
+        depollinatorElder.servo().setPosition(0);
+        hoodElder.setPosition(0.58);
+        shooterElder = new ShooterElder(follower, hardwareMap, tlm);
+        flywheelElder.setTargetVelocity(2010);
 
-        taker.nulltake();
+        intakeElder.nulltake();
     }
 
     // Drive
@@ -122,98 +120,98 @@ public class LM2Testing {
 
     public void blocker() {
         if (gamepad1.dpadUpWasPressed()) {
-            blocker.servo().increment(1);
+            blockerElder.servo().increment(1);
         } else if (gamepad1.dpadDownWasPressed()) {
-            blocker.servo().increment(-1);
+            blockerElder.servo().increment(-1);
         }
         if (gamepad1.xWasPressed()) { //down
-            blocker.servo().setPosition(0);
+            blockerElder.servo().setPosition(0);
         } else if (gamepad1.bWasPressed()) { //up
-            blocker.servo().setPosition(1);
+            blockerElder.servo().setPosition(1);
         } else if (gamepad1.yWasPressed()) {
-            blocker.servo().setPosition(0.5);
+            blockerElder.servo().setPosition(0.5);
         }
 
         telemetry.addLine("--------------- Blocker ---------------");
-        telemetry.addData("Blocker Position: ", blocker.servo().getPosition());
+        telemetry.addData("Blocker Position: ", blockerElder.servo().getPosition());
     }
 
     public void turretPosition() {
         if (gamepad1.dpadRightWasPressed()) {
-            turret.increment(-1);
+            turretElder.increment(-1);
         } else if (gamepad1.dpadLeftWasPressed()) {
-            turret.increment(1);
+            turretElder.increment(1);
         } else if (gamepad1.xWasPressed()) {
-            turret.setPosition(0.001);
+            turretElder.setPosition(0.001);
         } else if (gamepad1.bWasPressed()) {
-            turret.setPosition(1);
+            turretElder.setPosition(1);
         } else if (gamepad1.aWasPressed()) {
-            turret.setPosition(0.5);
+            turretElder.setPosition(0.5);
         }
 
         telemetry.addLine("--------------- Turret ---------------");
-        telemetry.addData("Turret Position: ", turret.getServos()[0].getPosition());
-        telemetry.addData("Turret Angle", turret.getPositionToAngle(turret.getPosition()));
+        telemetry.addData("Turret Position: ", turretElder.getServos()[0].getPosition());
+        telemetry.addData("Turret Angle", turretElder.getPositionToAngle(turretElder.getPosition()));
     }
 
     //transfer
     public void transfer() {
         if (gamepad1.left_trigger_pressed && gamepad1.right_trigger_pressed) {
-            shooter.setMode(Shooter.Mode.FLUSH);
+            shooterElder.setMode(ShooterElder.Mode.FLUSH);
         } else if (gamepad1.left_trigger_pressed) {
-            transfer.setMode(Transfer.Mode.ACTIVE);
+            transferElder.setMode(TransferElder.Mode.ACTIVE);
         } else if (gamepad1.right_trigger_pressed) {
-            transfer.setMode(Transfer.Mode.IDLE);
+            transferElder.setMode(TransferElder.Mode.IDLE);
         } else {
-            transfer.setMode(Transfer.Mode.STOPPED);
+            transferElder.setMode(TransferElder.Mode.STOPPED);
         }
 
-        if (gamepad1.dpadUpWasPressed()) transfer.setIdlePower(transfer.idlePower() + 0.02);
-        else if (gamepad1.dpadDownWasPressed()) transfer.setIdlePower(transfer.idlePower() - 0.02);
-        else if (gamepad1.dpadRightWasPressed()) transfer.setActivePower(transfer.activePower() + 0.02);
-        else if (gamepad1.dpadLeftWasPressed()) transfer.setActivePower(transfer.activePower() - 0.02);
+        if (gamepad1.dpadUpWasPressed()) transferElder.setIdlePower(transferElder.idlePower() + 0.02);
+        else if (gamepad1.dpadDownWasPressed()) transferElder.setIdlePower(transferElder.idlePower() - 0.02);
+        else if (gamepad1.dpadRightWasPressed()) transferElder.setActivePower(transferElder.activePower() + 0.02);
+        else if (gamepad1.dpadLeftWasPressed()) transferElder.setActivePower(transferElder.activePower() - 0.02);
 
-        flywheel.setMode(Flywheel.Mode.OUTTAKE);
+        flywheelElder.setMode(FlywheelElder.Mode.OUTTAKE);
 
-        flywheel.update();
-        transfer.update();
-        shooter.update();
+        flywheelElder.update();
+        transferElder.update();
+        shooterElder.update();
 
         telemetry.addLine("--------------- Transfer ---------------");
-        telemetry.addData("Transfer Velocity: ", transfer.motor().getVelocity());
-        telemetry.addData("Filtered Velocity", transfer.motor().getFilteredVelocity());
-        telemetry.addData("Transfer Power: ", transfer.motor().getPower());
-        telemetry.addData("Error: ", transfer.motor().getError());
-        telemetry.addData("Target Velocity: ", transfer.motor().getTargetVelocity());
-        telemetry.addData("Idle Power: ", transfer.idlePower());
-        telemetry.addData("Active Power: ", transfer.activePower());
+        telemetry.addData("Transfer Velocity: ", transferElder.motor().getVelocity());
+        telemetry.addData("Filtered Velocity", transferElder.motor().getFilteredVelocity());
+        telemetry.addData("Transfer Power: ", transferElder.motor().getPower());
+        telemetry.addData("Error: ", transferElder.motor().getError());
+        telemetry.addData("Target Velocity: ", transferElder.motor().getTargetVelocity());
+        telemetry.addData("Idle Power: ", transferElder.idlePower());
+        telemetry.addData("Active Power: ", transferElder.activePower());
     }
 
     public void taker() {
         if (gamepad1.rightBumperWasPressed()) {
-            taker.intake();
+            intakeElder.intake();
         } else if (gamepad1.leftBumperWasPressed()) {
-            taker.outtake();
+            intakeElder.outtake();
         } else if (gamepad1.yWasPressed()) {
-            taker.nulltake();
+            intakeElder.nulltake();
         } else if (gamepad1.xWasPressed()) {
-            transfer.setMode(Transfer.Mode.FLUSH);
+            transferElder.setMode(TransferElder.Mode.FLUSH);
         } else if (gamepad1.bWasPressed()) {
-            transfer.setMode(Transfer.Mode.IDLE);
+            transferElder.setMode(TransferElder.Mode.IDLE);
         }
-        taker.update();
-        transfer.update();
+        intakeElder.update();
+        transferElder.update();
 
         telemetry.addLine("--------------- Taker ---------------");
-        telemetry.addData("Taker Velocity: ", taker.getMotor().getVelocity());
-        telemetry.addData("Taker Power:", taker.getMotor().getPower());
-        telemetry.addData("Mode", taker.getMode());
-        telemetry.addData("Start Power", taker.getStartPower());
-        telemetry.addData("Target Power", taker.getTargetPower());
-        telemetry.addData("Start Mode", taker.getStartMode());
-        telemetry.addData("Start Lerp Time", taker.getStartLerpTime());
-        telemetry.addData("End Lerp Time", taker.getEndLerpTime());
-        telemetry.addData("Start Target Power", taker.getStartTargetPower());
+        telemetry.addData("Taker Velocity: ", intakeElder.getMotor().getVelocity());
+        telemetry.addData("Taker Power:", intakeElder.getMotor().getPower());
+        telemetry.addData("Mode", intakeElder.getMode());
+        telemetry.addData("Start Power", intakeElder.getStartPower());
+        telemetry.addData("Target Power", intakeElder.getTargetPower());
+        telemetry.addData("Start Mode", intakeElder.getStartMode());
+        telemetry.addData("Start Lerp Time", intakeElder.getStartLerpTime());
+        telemetry.addData("End Lerp Time", intakeElder.getEndLerpTime());
+        telemetry.addData("Start Target Power", intakeElder.getStartTargetPower());
     }
 
     //shooter
@@ -222,16 +220,16 @@ public class LM2Testing {
         if (gamepad1.startWasPressed()) TUNING_PIDF = !TUNING_PIDF;
 
         if (!TUNING_PIDF) {
-            if (gamepad1.dpadUpWasPressed()) flywheel.setTargetVelocity(flywheel.getTargetVelocity() + 10);
-            else if (gamepad1.dpadDownWasPressed()) flywheel.setTargetVelocity(flywheel.getTargetVelocity() - 10);
+            if (gamepad1.dpadUpWasPressed()) flywheelElder.setTargetVelocity(flywheelElder.getTargetVelocity() + 10);
+            else if (gamepad1.dpadDownWasPressed()) flywheelElder.setTargetVelocity(flywheelElder.getTargetVelocity() - 10);
 
-            if (gamepad1.dpadRightWasPressed()) hood.servo().increment(1);
-            else if (gamepad1.dpadLeftWasPressed()) hood.servo().increment(-1);
+            if (gamepad1.dpadRightWasPressed()) hoodElder.servo().increment(1);
+            else if (gamepad1.dpadLeftWasPressed()) hoodElder.servo().increment(-1);
         } else {
             if (gamepad1.dpadUpWasPressed()) {
-                transfer.setActivePower(transfer.activePower() + 0.05);
+                transferElder.setActivePower(transferElder.activePower() + 0.05);
             } else if (gamepad1.dpadDownWasPressed()) {
-                transfer.setActivePower(transfer.activePower() - 0.05);
+                transferElder.setActivePower(transferElder.activePower() - 0.05);
             }
             /*if (gamepad1.dpadUpWasPressed()) {
                 p += 0.1;
@@ -261,31 +259,32 @@ public class LM2Testing {
         }
         
         if (gamepad1.bWasPressed()) {
-            blocker.toggle();
+            blockerElder.toggle();
         }
         if (gamepad1.aWasPressed()) {
-            transfer.toggle();
+            transferElder.toggle();
         }
 
-        else if (gamepad1.xWasPressed()) taker.getMotor().setPower(1);
-        else if (gamepad1.yWasPressed()) {taker.getMotor().deenergise();}
+        else if (gamepad1.xWasPressed()) intakeElder.getMotor().setPower(1);
+        else if (gamepad1.yWasPressed()) {
+            intakeElder.getMotor().deenergise();}
         else if (gamepad1.backWasPressed()) {
-            transfer.setMode(Transfer.Mode.FLUSH);
-            taker.getMotor().setPower(-1);
+            transferElder.setMode(TransferElder.Mode.FLUSH);
+            intakeElder.getMotor().setPower(-1);
         }
 
-        flywheel.update();
-        transfer.update();
+        flywheelElder.update();
+        transferElder.update();
         telemetry.addLine("--------------- Shooter ---------------");
-        telemetry.addData("Hood Position: ", hood.servo().getPosition());
-        telemetry.addData("Target Flywheel Velocity: ", flywheel.getTargetVelocity());
-        telemetry.addData("Filtered Flywheel Velocity: ", flywheel.getFilteredVelocity());
+        telemetry.addData("Hood Position: ", hoodElder.servo().getPosition());
+        telemetry.addData("Target Flywheel Velocity: ", flywheelElder.getTargetVelocity());
+        telemetry.addData("Filtered Flywheel Velocity: ", flywheelElder.getFilteredVelocity());
         telemetry.addData("kP:", 0);
         telemetry.addData("kI:", 3);
         telemetry.addData("kD:", 1);
         telemetry.addData("kF:", 0);
-        telemetry.addData("Transfer Amperage: ", transfer.motor().motor().getCurrent(CurrentUnit.AMPS));
-        telemetry.addData("Transfer Active Power", transfer.activePower());
+        telemetry.addData("Transfer Amperage: ", transferElder.motor().motor().getCurrent(CurrentUnit.AMPS));
+        telemetry.addData("Transfer Active Power", transferElder.activePower());
         telemetry.addData("Tuning Accessory Variable", TUNING_PIDF);
     }
 
@@ -296,29 +295,29 @@ public class LM2Testing {
     }
 
     public void powerTransfer() {
-        transfer.motor().setPower(1);
+        transferElder.motor().setPower(1);
     }
     public void depollinator() {
 
         if (gamepad1.dpadUpWasPressed()) {
-            depollinator.servo().increment(1);
+            depollinatorElder.servo().increment(1);
         } else if (gamepad1.dpadDownWasPressed()) {
-            depollinator.servo().increment(-1);
+            depollinatorElder.servo().increment(-1);
         } else if (gamepad1.dpadLeftWasPressed()) {
-            depollinator.servo().increment(10);
+            depollinatorElder.servo().increment(10);
         } else if (gamepad1.dpadRightWasPressed()) {
-            depollinator.servo().increment(-10);
+            depollinatorElder.servo().increment(-10);
         } else if (gamepad1.xWasPressed()) { //up
-            depollinator.servo().setPosition(0);
+            depollinatorElder.servo().setPosition(0);
             //depollinator.setMode(Depollinator.Mode.LOWER);
         } else if (gamepad1.bWasPressed()) { //down
-            depollinator.servo().setPosition(1);
+            depollinatorElder.servo().setPosition(1);
             //depollinator.setMode(Depollinator.Mode.RAISE);
         }
-        depollinator.update();
+        depollinatorElder.update();
 
         telemetry.addLine("--------------- Depollinator ---------------");
-        telemetry.addData("Depollinator Position: ", depollinator.servo().getPosition());
+        telemetry.addData("Depollinator Position: ", depollinatorElder.servo().getPosition());
     }
 
     public void leftStickTurret(){
@@ -328,23 +327,23 @@ public class LM2Testing {
         if (angle >= 180){
             angle = -360 + angle;
         }
-        turret.setAngle(angle);
+        turretElder.setAngle(angle);
 
         telemetry.addLine("--------------- Turret ---------------");
-        telemetry.addData("Turret Position: ", turret.getPosition());
-        telemetry.addData("Turret Angle", turret.getPositionToAngle(turret.getPosition()));
+        telemetry.addData("Turret Position: ", turretElder.getPosition());
+        telemetry.addData("Turret Angle", turretElder.getPositionToAngle(turretElder.getPosition()));
         telemetry.addData("Joystick Angle", angle);
     }
 
     public void autoTurret(){
 
         telemetry.addData("Turret angle: ", Utils.getHiveAngle());
-        telemetry.addData("Angle", turret.getAngle());
-        turret.setAngle(Utils.getHiveAngle());
+        telemetry.addData("Angle", turretElder.getAngle());
+        turretElder.setAngle(Utils.getHiveAngle());
     }
 
     public void light() {
-        if (light.mode() == Light.Mode.JOYSTICK) {
+        if (light.mode() == LightElder.Mode.JOYSTICK) {
             double rx = gamepad1.right_stick_x;
             double ry = gamepad1.right_stick_y;
 
@@ -353,11 +352,11 @@ public class LM2Testing {
 
             light.setColour(colour);
         }
-        if (gamepad1.aWasPressed()) {light.setMode(Light.Mode.SHOOTER_RESPONSE);}
-        else if (gamepad1.bWasPressed()) {light.setMode(Light.Mode.AUTO);}
-        else if (gamepad1.yWasPressed()) {light.setMode(Light.Mode.FULL);}
-        else if (gamepad1.xWasPressed()) {light.setMode(Light.Mode.ENDGAME);}
-        else if (gamepad1.startWasPressed()) {light.setMode(Light.Mode.OFF);}
+        if (gamepad1.aWasPressed()) {light.setMode(LightElder.Mode.SHOOTER_RESPONSE);}
+        else if (gamepad1.bWasPressed()) {light.setMode(LightElder.Mode.AUTO);}
+        else if (gamepad1.yWasPressed()) {light.setMode(LightElder.Mode.FULL);}
+        else if (gamepad1.xWasPressed()) {light.setMode(LightElder.Mode.ENDGAME);}
+        else if (gamepad1.startWasPressed()) {light.setMode(LightElder.Mode.OFF);}
 
         light.update();
 

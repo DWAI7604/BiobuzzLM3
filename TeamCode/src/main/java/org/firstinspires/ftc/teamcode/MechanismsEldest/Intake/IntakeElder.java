@@ -1,18 +1,15 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.Taker;
+package org.firstinspires.ftc.teamcode.MechanismsEldest.Intake;
 
 import static com.pedropathing.ivy.commands.Commands.instant;
 
 import com.pedropathing.ivy.Command;
 import com.pedropathing.utils.Timer;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.Gamepad;
 
-import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Shooter;
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
 
-public class Taker {
+public class IntakeElder {
     public enum Mode {
         NULL,
         IN,
@@ -36,7 +33,7 @@ public class Taker {
     Mode mode = Mode.NULL;
     Mode startMode = mode;
 
-    public Taker(DcMotorEx t) {
+    public IntakeElder(DcMotorEx t) {
         taker = new HwMotor(t);
         taker.setDirection(DcMotorSimple.Direction.REVERSE);
         timer = new Timer();

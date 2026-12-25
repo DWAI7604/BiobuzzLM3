@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.Autos;
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -54,9 +53,9 @@ public class SingleGarden extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                bot.shooter.cmdIdle,
-                bot.depollinator.cmdRaise,
-                bot.taker.cmdNulltake,
+                bot.shooterElder.cmdIdle,
+                bot.depollinatorElder.cmdRaise,
+                bot.intakeElder.cmdNulltake,
                 waitMs(500),
                 bot.cmdIntake,
                 waitMs(100),

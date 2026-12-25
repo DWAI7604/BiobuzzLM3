@@ -2,8 +2,7 @@ package org.firstinspires.ftc.teamcode.Utils;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
 
-import org.firstinspires.ftc.teamcode.Mechanisms.Taker.Depollinator;
-import org.opencv.core.Mat;
+import org.firstinspires.ftc.teamcode.MechanismsEldest.Intake.DepollinatorElder;
 
 public class Utils {
     //Drivetrain -> Shooter variables
@@ -101,5 +100,5 @@ public class Utils {
     }
 
     //Depollinator Variables
-    public static Depollinator.Mode depollinatorMode = null;
+    public static DepollinatorElder.Mode depollinatorMode = null;
 }

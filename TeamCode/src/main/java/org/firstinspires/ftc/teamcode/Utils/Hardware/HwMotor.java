@@ -15,12 +15,6 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.seattlesolvers.solverslib.controller.PIDFController;
 
 public class HwMotor {
-    public enum Type {
-        POWER,
-        VELOCITY
-    }
-
-// Piecewise BangBang-Proportional control for general motor use
     // Control
     public static double DEENERGISE_POWER = 0.001;
     public static double MAX_VELOCITY = 2550; //measured qualitatively

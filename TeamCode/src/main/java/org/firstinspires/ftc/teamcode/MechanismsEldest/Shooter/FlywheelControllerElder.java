@@ -1,10 +1,10 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.Shooter;
+package org.firstinspires.ftc.teamcode.MechanismsEldest.Shooter;
 
 import com.pedropathing.controllers.filters.KalmanFilter;
 
 //pretty much copied from revamped line for line
 
-public class FlywheelController {
+public class FlywheelControllerElder {
     public enum ControlMode {
         BUILTIN_CONTROL,
         CUSTOM_CONTROL
@@ -19,7 +19,7 @@ public class FlywheelController {
     private double filteredVelocity = 0.0;
     private ControlMode controlMode = ControlMode.BUILTIN_CONTROL;
 
-    public FlywheelController() {
+    public FlywheelControllerElder() {
         filter = new KalmanFilter(MODEL_COVARIANCE, DATA_COVARIANCE);
 
     }

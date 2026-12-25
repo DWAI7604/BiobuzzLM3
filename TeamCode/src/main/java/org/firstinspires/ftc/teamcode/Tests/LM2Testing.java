@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Tests;
+/*package org.firstinspires.ftc.teamcode.Tests;
 
 import static org.firstinspires.ftc.teamcode.Mechanisms.Drivetrain.l;
 
@@ -255,7 +255,7 @@ public class LM2Testing {
             } else if (gamepad1.leftTriggerWasPressed()) {
                 d -= 0.1;
                 flywheel.setPIDF(p,i,d,f);
-            }*/
+            }
         }
         
         if (gamepad1.bWasPressed()) {
@@ -366,3 +366,4 @@ public class LM2Testing {
         telemetry.addData("Mode: ", light.mode());
     }
 }
+*/

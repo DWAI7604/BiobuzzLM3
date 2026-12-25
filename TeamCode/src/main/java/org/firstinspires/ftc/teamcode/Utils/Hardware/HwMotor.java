@@ -16,7 +16,7 @@ import com.seattlesolvers.solverslib.controller.PIDFController;
 
 public class HwMotor {
     // Control
-    public static double DEENERGISE_POWER = 0.001;
+    public static double DEENERGISE_POWER = 0.0001;
     public static double MAX_VELOCITY = 2550; //measured qualitatively
 
 

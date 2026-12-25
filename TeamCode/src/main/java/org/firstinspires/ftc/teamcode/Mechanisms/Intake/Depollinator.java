@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 
 public class Depollinator {
     HwServo servo;
+    public HwServo servo() {return servo;}
     Timer timer;
 
     public enum Mode {
@@ -38,6 +39,8 @@ public class Depollinator {
         servo.setDirection(Servo.Direction.REVERSE);
 
         timer = new Timer();
+
+        setMode(Mode.RAISED);
 
         //commands
         cmdLower = instant(lower);
@@ -66,6 +69,6 @@ public class Depollinator {
     //commands
     public Command cmdLower;
     public Command cmdRaise;
-    Runnable lower = () -> setMode(Mode.LOWERED);
-    Runnable raise = () -> setMode(Mode.RAISED);
+    private Runnable lower = () -> setMode(Mode.LOWERED);
+    private Runnable raise = () -> setMode(Mode.RAISED);
 }

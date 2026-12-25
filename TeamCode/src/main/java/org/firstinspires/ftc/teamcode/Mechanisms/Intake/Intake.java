@@ -53,7 +53,7 @@ public class Intake {
         cmdOut = instant(out);
     }
 
-    private double getModePower(Mode m) {
+    private double getModePower(Mode m) { //finds the corresponding power to each mode
         //stupidest most dumb possible way to find the power
         //binary search based on the lengths of the name of the enum
         return m.toString().length() < 4 ?
@@ -61,7 +61,7 @@ public class Intake {
                 : (m.toString().length() > 7 ? DEENEGISE_POWER : 0);
     }
 
-    private void lerpTo(Mode m) {
+    private void lerpTo(Mode m) { //finds vars to spend the right amount of time lerping, sets mode and resets timer to initiate the lerp
         startMode = mode;
         startPower = motor.getPower();
         startTarget = getModePower(mode);
@@ -74,7 +74,7 @@ public class Intake {
         timer.reset();
     }
 
-    public void update() {
+    public void update() { //called every loop, facilitates motion profile
         switch (mode) {
             case STOPPED:
                 motor.stop();
@@ -96,7 +96,7 @@ public class Intake {
         }
     }
 
-    private void lerpPower(double start, double end, double time) {
+    private void lerpPower(double start, double end, double time) { //lerps the power of the motor to profile the motion
         if (motor.getPower() != end && !LERPING) {
             lerpTimer.reset();
             LERPING = true;

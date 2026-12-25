@@ -33,15 +33,7 @@ public class BlockerElder {
 
     public void commands(){
         cmdLower = instant(() -> blocker.setPosition(LOWERED_POSITION));
-                /*= Command.build()
-                .setStart(this::lower)
-                .setDone(() -> true)
-                .requiring(blocker);*/
 
         cmdRaise = instant(() -> blocker.setPosition(RAISED_POSITION));
-                /*Command.build()
-                .setStart(this::raise)
-                .setDone(() -> true)
-                .requiring(blocker);*/
     }
 }

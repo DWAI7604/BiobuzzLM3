@@ -13,6 +13,14 @@ public class Turret {
     HwServo servo2;
     public HwServo[] servos() {return new HwServo[] {servo1, servo2};}
 
+    public enum Mode {
+        CONTROLLED_POSITION,
+        CONTROLLED_ANGLE,
+        IDLE,
+        ACTIVE
+    }
+    Mode mode;
+
     //servo ranges
     final double MIN_RANGE = 0.0;
     final double MAX_RANGE = 1.0;
@@ -23,6 +31,8 @@ public class Turret {
 
     //for turret wrapping management
     double lastAngle;
+
+    double target;
 
     //commands
     public Command cmdIdle;
@@ -40,10 +50,33 @@ public class Turret {
         cmdActive = instant(this::active);
     }
 
+    public void update() {
+        switch (mode) {
+            case CONTROLLED_POSITION:
+                setPosition(target);
+
+            case CONTROLLED_ANGLE:
+                setAngle(target);
+
+            case IDLE:
+                setPosition(0.5);
+
+            case ACTIVE:
+                setAngle(Utils.getHiveAngle());
+        }
+    }
+
     public void setPosition(double p) {
         servo1.setPosition(p);
         servo2.setPosition(p);
     }
+    public void incriment(int i) {
+        servo1.increment(i);
+        servo2.increment(i);
+    }
+    public void setTarget(double t) {target = t;}
+
+    public void setMode(Mode m) {mode = m;}
 
     public double getPosition() {return servo1.getPosition();}
     public double getAngle() {return lastAngle;}
@@ -71,6 +104,8 @@ public class Turret {
         }
     }
 
-    public void idle() {setPosition(0.5);}
-    public void active() {setAngle(Utils.getHiveAngle());}
+    public void controlPosition() {setMode(Mode.CONTROLLED_POSITION);}
+    public void controlAngle() {setMode(Mode.CONTROLLED_ANGLE);}
+    public void idle() {setMode(Mode.IDLE);}
+    public void active() {setMode(Mode.ACTIVE);}
 }

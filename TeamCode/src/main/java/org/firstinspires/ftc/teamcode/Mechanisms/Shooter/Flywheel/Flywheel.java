@@ -22,7 +22,8 @@ public class Flywheel {
         DEENERGISED,
         CONTROLLED,
         IDLE,
-        ACTIVE
+        ACTIVE,
+        CHARGE
     }
     Mode mode;
 
@@ -37,6 +38,7 @@ public class Flywheel {
     public Command cmdDeenergise;
     public Command cmdIdle;
     public Command cmdActive;
+    public Command cmdCharge;
 
     public Flywheel(DcMotorEx m1, DcMotorEx m2) {
         motor1 = new HwMotor(m1);
@@ -51,6 +53,7 @@ public class Flywheel {
         cmdDeenergise = instant(this::deenergise);
         cmdIdle = instant(this::idle);
         cmdActive = instant(this::active);
+        cmdCharge = instant(this::charge);
     }
 
     public void update() {
@@ -77,6 +80,10 @@ public class Flywheel {
             case ACTIVE:
                 setTarget(Utils.getFlywheelTarget());
                 setVelocity(controller.output);
+
+            case CHARGE:
+                setTarget(2700);
+                setVelocity(controller.output);
         }
     }
     public void setVelocity(double v) {
@@ -99,6 +106,7 @@ public class Flywheel {
     public void control() {setMode(Mode.CONTROLLED);}
     public void idle() {setMode(Mode.IDLE);}
     public void active() {setMode(Mode.ACTIVE);}
+    public void charge() {setMode(Mode.CHARGE);}
 
     public boolean isReady() {
         return Math.abs(controller().getFilteredVelocity()) - target < 25;

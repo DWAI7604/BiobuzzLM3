@@ -66,7 +66,7 @@ public class Turret {
         }
     }
 
-    public void setPosition(double p) {
+    private void setPosition(double p) {
         servo1.setPosition(p);
         servo2.setPosition(p);
     }

@@ -77,6 +77,7 @@ public class Robot {
 
         runtime = new Timer();
 
+        //init stuff
         depollinator.raise();
         intake.in();
         transfer.idle();

@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-@TeleOp(name="LM2 Teleop")
+@TeleOp(name="Teleop")
 public class Teleop extends OpMode {
     Robot bot;
     @Override

@@ -86,7 +86,7 @@ public class Flywheel {
                 setVelocity(controller.output);
         }
     }
-    public void setVelocity(double v) {
+    private void setVelocity(double v) {
         motor1.setVelocity(v);
         motor2.setVelocity(v);
     }

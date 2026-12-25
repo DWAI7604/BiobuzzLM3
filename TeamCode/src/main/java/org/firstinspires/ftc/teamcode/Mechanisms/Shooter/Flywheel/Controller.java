@@ -1,0 +1,70 @@
+package org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Flywheel;
+
+import com.pedropathing.controllers.filters.KalmanFilter;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.seattlesolvers.solverslib.controller.PIDFController;
+
+import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
+
+public class Controller {
+    HwMotor motor1;
+    HwMotor motor2;
+
+    KalmanFilter kalman;
+    PIDFController pidf;
+
+    //kalman vars
+    final double MODEL_COVARIANCE = 6;
+    final double DATA_COVARIANCE = 2;
+
+    //pidf vars
+    double kP = 1;
+    double kI = 0;
+    double kD = 0;
+    double kF = 0;
+
+    double target;
+    double filteredVelocity;
+    double output;
+
+    public Controller(HwMotor motor1, HwMotor motor2) {
+        motor1.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        motor2.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        motor1.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.FLOAT);
+        motor2.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.FLOAT);
+
+        kalman = new KalmanFilter(MODEL_COVARIANCE, DATA_COVARIANCE);
+        pidf = new PIDFController(kP, kI, kD, kF);
+    }
+
+    public void setPIDF(double p, double i, double d, double f) {
+        kP = p;
+        kI = i;
+        kD = d;
+        kF = f;
+
+        pidf.setPIDF(kP, kI, kD, kF);
+    }
+
+    public void setVelocity(double t) {
+        target = t;
+        pidf.setSetPoint(t);
+    }
+
+    public void update() {
+        //kalman
+        kalman.update(getVelocity());
+        filteredVelocity = kalman.state();
+
+        //pidf
+        pidf.calculate(filteredVelocity);
+        output = pidf.calculate();
+
+        //response
+        motor1.setVelocity(output);
+        motor2.setVelocity(output);
+    }
+
+    private double getVelocity() {return (motor1.getVelocity() + motor2.getVelocity()) / 2.0;}
+    public double getFilteredVelocity() {return filteredVelocity;}
+}

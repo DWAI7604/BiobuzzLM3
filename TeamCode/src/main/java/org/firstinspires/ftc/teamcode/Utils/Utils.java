@@ -2,8 +2,6 @@ package org.firstinspires.ftc.teamcode.Utils;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
 
-import org.firstinspires.ftc.teamcode.MechanismsEldest.Intake.DepollinatorElder;
-
 public class Utils {
     //Drivetrain -> Shooter variables
     private static double x;
@@ -100,6 +98,4 @@ public class Utils {
     }
 
     public static double wrap(double a,double b, double c){return Math.max(a,Math.min(b,c));}
-    //Depollinator Variables
-    public static DepollinatorElder.Mode depollinatorMode = null;
 }

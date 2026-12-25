@@ -13,10 +13,10 @@ public class Teleop extends OpMode {
     }
 
     @Override
-    public void start(){bot.autoStart();}
+    public void start(){bot.teleopStart();}
 
     @Override
-    public void loop(){bot.autoLoop();}
+    public void loop(){bot.teleopLoop();}
 
     @Override
     public void stop(){

@@ -37,6 +37,8 @@ public class Testing {
     public Flywheel flywheel;
     public Light light;
 
+    boolean bSide = false;
+
     public Testing(HardwareMap hamp, Gamepad gp1, Gamepad gp2, Telemetry tlm) {
         //miscellaneous
         hardwareMap = hamp;
@@ -62,29 +64,83 @@ public class Testing {
         //init stuff
         depollinator.control();
         depollinator.setTarget(0);
+
         intake.deenergise();
+
         transfer.deenergise();
+
         blocker.lower();
+
         turret.controlPosition();
         turret.setTarget(0);
+
         hood.idle();
+
         flywheel.control();
         flywheel.setTarget(0.0001);
+
         light.off();
     }
 
     public void loop() {
         drivetrain.loop();
 
+        bSideControl();
+
+        depollinatorTest();
         depollinator.update();
+
         intake.update();
+
         transfer.update();
+
         turret.update();
+
         flywheel.update();
+
         light.update();
 
         follower.update();
         telemetry.update();
+    }
+
+    public void bSideControl() {
+        if (gamepad1.startWasPressed())
+            bSide = !bSide;
+    }
+    public void depollinatorTest() {
+        if (!bSide) {
+            if (gamepad1.xWasPressed())
+                depollinator.setTarget(0);
+            else if (gamepad1.bWasPressed())
+                depollinator.setTarget(1);
+            else if (gamepad1.aWasPressed())
+                depollinator.setTarget(0.5);
+
+            else if (gamepad1.dpadRightWasPressed())
+                depollinator.setTarget(depollinator.getTarget() + 0.01);
+            else if (gamepad1.dpadLeftWasPressed())
+                depollinator.setTarget(depollinator.getTarget() - 0.01);
+
+            else if (gamepad1.dpadUpWasPressed())
+                depollinator.setTarget(depollinator.getTarget() + 0.10);
+            else if (gamepad1.dpadDownWasPressed())
+                depollinator.setTarget(depollinator.getTarget() - 0.10);
+
+            else if (gamepad1.right_trigger_pressed)
+                depollinator.servo().setDirection(Servo.Direction.FORWARD);
+            else if (gamepad1.left_trigger_pressed)
+                depollinator.servo().setDirection(Servo.Direction.REVERSE);
+
+            else if (gamepad1.rightStickButtonWasPressed())
+                depollinator.setMax(depollinator.getTarget());
+            else if (gamepad1.leftStickButtonWasPressed())
+                depollinator.setMin(depollinator.getTarget());
+
+        } else {
+            if (gamepad1.aWasPressed())
+                depollinator.toggle();
+        }
     }
 
 }

@@ -23,6 +23,8 @@ public class Depollinator {
     //servo range
     final double MIN_RANGE = 0.04;
     final double MAX_RANGE = 0.49;
+    double min = MIN_RANGE;
+    double max = MAX_RANGE;
 
     //jiggle settings
     final double JIGGLE_PERIOD = 0.125;
@@ -67,4 +69,15 @@ public class Depollinator {
     public void raise() {setMode(Mode.RAISED);}
 
     public void toggle() {setMode(mode == Mode.LOWERED ? Mode.RAISED : Mode.LOWERED);}
+
+    public double getTarget() {return target;}
+
+    public void setMin(double m) {
+        min = m;
+        servo.setRange(min, max);
+    }
+    public void setMax(double m) {
+        max = m;
+        servo.setRange(min, max);
+    }
 }

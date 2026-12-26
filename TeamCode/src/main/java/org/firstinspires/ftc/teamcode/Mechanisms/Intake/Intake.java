@@ -22,10 +22,12 @@ public class Intake {
     Timer lerpTimer;
 
     PIDFController pidf;
+    public PIDFController pidf() {return pidf;}
 
     public enum Mode {
         STOPPED,
         DEENERGISED,
+        CONTROLLED,
         IN,
         OUT
     }
@@ -58,7 +60,7 @@ public class Intake {
 
         timer = new Timer();
 
-        pidf = new PIDFController(1, 0, 0, 0);
+        pidf = new PIDFController(1, 0.5, 0, 0);
 
         //commands
         cmdStop = instant(this::stop);
@@ -99,6 +101,10 @@ public class Intake {
             case DEENERGISED:
                 motor.deenergise();
 
+            case CONTROLLED:
+                pidf.setSetPoint(target);
+                motor.setVelocity(pidf.calculate());
+
             case IN:
                 if (timer.seconds() < startLerp)
                     lerpVelocity(start, IN, startLerp);
@@ -128,10 +134,16 @@ public class Intake {
             motor.setVelocity(lerp(start, end, lerpTimer.seconds() / time));
     }
 
+    public void setTarget(double t) {target = t;}
+    public double getTarget() {return target;}
+
     public void setMode(Mode m) {mode = m;}
 
     public void stop() {setMode(Mode.STOPPED);}
     public void deenergise() {setMode(Mode.DEENERGISED);}
+    public void control() {setMode(Mode.CONTROLLED);}
     public void in() {lerpTo(Mode.IN);}
     public void out() {lerpTo(Mode.OUT);}
+
+    public double getFilteredVelocity() {return motor.getFilteredVelocity();}
 }

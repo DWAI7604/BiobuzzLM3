@@ -88,13 +88,17 @@ public class Robot {
 
         //commands
         cmdShoot = sequential(
+                transfer.cmdIdle,
                 blocker.cmdLower,
                 turret.cmdActive,
                 hood.cmdActive,
                 flywheel.cmdActive,
                 waitMs(750),
+                intake.cmdIn,
+                transfer.cmdActive,
                 blocker.cmdRaise,
                 waitMs(500),
+                transfer.cmdIdle,
                 blocker.cmdLower,
                 turret.cmdIdle,
                 hood.cmdIdle,
@@ -236,11 +240,12 @@ public class Robot {
     }
     public void shootControl() {
         if (gamepad1.right_trigger_pressed) {
+            intake.in();
+            transfer.active();
+            blocker.raise();
             turret.active();
             hood.active();
             flywheel.active();
-            transfer.active();
-            blocker.raise();
         } else if (gamepad1.left_trigger_pressed) {
             transfer.idle();
             blocker.lower();

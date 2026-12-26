@@ -19,6 +19,17 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Turret;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Testing {
+
+    final boolean testDrivetrain   = false;
+    final boolean testDepollinator = false;
+    final boolean testIntake       = false;
+    final boolean testTransfer     = false;
+    final boolean testBlocker      = false;
+    final boolean testTurret       = false;
+    final boolean testHood         = false;
+    final boolean testFlywheel     = false;
+    final boolean testLight        = false;
+
     //miscellaneous
     HardwareMap hardwareMap;
     Gamepad gamepad1;
@@ -62,11 +73,15 @@ public class Testing {
         light = new Light(hardwareMap.get(Servo.class, "light"));
 
         //init stuff
+        depollinator.setMin(0);
+        depollinator.setMax(1);
         depollinator.control();
         depollinator.setTarget(0);
 
-        intake.deenergise();
+        intake.control();
+        intake.setTarget(0);
 
+        transfer.control();
         transfer.deenergise();
 
         blocker.lower();
@@ -83,22 +98,44 @@ public class Testing {
     }
 
     public void loop() {
-        drivetrain.loop();
-
         bSideControl();
 
-        depollinatorTest();
-        depollinator.update();
+        if (testDrivetrain)
+            drivetrain.loop();
 
-        intake.update();
+        if (testDepollinator) {
+            depollinatorTest();
+            depollinator.update();
+        }
 
-        transfer.update();
+        if (testIntake) {
+            intakeTest();
+            intake.update();
+        }
 
-        turret.update();
+        if (testTransfer) {
+            transfer.update();
+        }
 
-        flywheel.update();
+        if (testBlocker) {
 
-        light.update();
+        }
+
+        if (testTurret) {
+            turret.update();
+        }
+
+        if (testHood) {
+
+        }
+
+        if (testFlywheel) {
+            flywheel.update();
+        }
+
+        if (testLight) {
+            light.update();
+        }
 
         follower.update();
         telemetry.update();
@@ -107,7 +144,12 @@ public class Testing {
     public void bSideControl() {
         if (gamepad1.startWasPressed())
             bSide = !bSide;
+
+        telemetry.addLine("");
+        telemetry.addData("B-Side", bSide);
+        telemetry.addLine("");
     }
+
     public void depollinatorTest() {
         if (!bSide) {
             if (gamepad1.xWasPressed())
@@ -123,9 +165,9 @@ public class Testing {
                 depollinator.setTarget(depollinator.getTarget() - 0.01);
 
             else if (gamepad1.dpadUpWasPressed())
-                depollinator.setTarget(depollinator.getTarget() + 0.10);
+                depollinator.setTarget(depollinator.getTarget() + 0.1);
             else if (gamepad1.dpadDownWasPressed())
-                depollinator.setTarget(depollinator.getTarget() - 0.10);
+                depollinator.setTarget(depollinator.getTarget() - 0.1);
 
             else if (gamepad1.right_trigger_pressed)
                 depollinator.servo().setDirection(Servo.Direction.FORWARD);
@@ -141,6 +183,46 @@ public class Testing {
             if (gamepad1.aWasPressed())
                 depollinator.toggle();
         }
+
+        telemetry.addLine("");
+        telemetry.addLine("          Depollinator");
+        telemetry.addLine("");
+        telemetry.addData("Position", depollinator.servo().getPosition());
+        telemetry.addData("Direction", depollinator.servo().servo().getDirection());
     }
 
+    public void intakeTest() {
+        if (!bSide) {
+            if (gamepad1.bWasPressed())
+                intake.setTarget(2500);
+            else if (gamepad1.xWasPressed())
+                intake.setTarget(-2500);
+            else if (gamepad1.aWasPressed())
+                intake.setTarget(0);
+
+            else if (gamepad1.dpadRightWasPressed())
+                intake.setTarget(intake.getTarget() + 100);
+            else if (gamepad1.dpadLeftWasPressed())
+                intake.setTarget(intake.getTarget() - 100);
+        } else {
+            if (gamepad1.dpadUpWasPressed())
+                intake.pidf().setP(intake.pidf().getP() + 0.1);
+            else if (gamepad1.dpadUpWasPressed())
+                intake.pidf().setP(intake.pidf().getP() - 0.1);
+
+            else if (gamepad1.dpadRightWasPressed())
+                intake.pidf().setF(intake.pidf().getF() + 0.1);
+            else if (gamepad1.dpadLeftWasPressed())
+                intake.pidf().setF(intake.pidf().getF() - 0.1);
+        }
+
+        telemetry.addLine("");
+        telemetry.addLine("          Intake");
+        telemetry.addLine("");
+        telemetry.addData("Target Velocity", intake.getTarget());
+        telemetry.addData("Filtered Velocity", intake.getFilteredVelocity());
+        telemetry.addData("Measured Velocity", intake.motor().getVelocity());
+        telemetry.addData("kP", intake.pidf().getP());
+        telemetry.addData("kF", intake.pidf().getF());
+    }
 }

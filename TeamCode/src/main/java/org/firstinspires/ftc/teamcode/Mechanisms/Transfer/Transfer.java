@@ -14,10 +14,12 @@ public class Transfer {
     public HwMotor motor() {return motor;}
 
     PIDFController pidf;
+    public PIDFController pidf() {return pidf;}
 
     public enum Mode {
         STOPPED,
         DEENERGISED,
+        CONTROLLED,
         IDLE,
         ACTIVE,
         OUT
@@ -27,6 +29,8 @@ public class Transfer {
     final double IDLE = 1000;
     final double ACTIVE = 1800;
     final double OUT = -2500;
+
+    double target;
 
     //commands
     public Command cmdStop;
@@ -61,6 +65,10 @@ public class Transfer {
             case DEENERGISED:
                 motor.deenergise();
 
+            case CONTROLLED:
+                pidf.setSetPoint(target);
+                motor.setVelocity(pidf.calculate());
+
             case IDLE:
                 pidf.setSetPoint(IDLE);
                 motor.setVelocity(pidf.calculate());
@@ -75,10 +83,14 @@ public class Transfer {
         }
     }
 
+    public void setTarget(double t) {target = t;}
+    public double getTarget() {return target;}
+
     public void setMode(Mode m) {mode = m;}
 
     public void stop() {setMode(Mode.STOPPED);}
     public void deenergise() {setMode(Mode.DEENERGISED);}
+    public void control() {setMode(Mode.CONTROLLED);}
     public void idle() {setMode(Mode.IDLE);}
     public void active() {setMode(Mode.ACTIVE);}
     public void out() {setMode(Mode.OUT);}

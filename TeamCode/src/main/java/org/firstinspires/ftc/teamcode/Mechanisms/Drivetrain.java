@@ -41,11 +41,11 @@ public class Drivetrain{
     }
 
     //Position & Heading tracking
-    private double vx;
-    private double vy;
-    private double x;
-    private double y;
-    private double heading;
+    double vx;
+    double vy;
+    double x;
+    double y;
+    double heading;
     public void positionUpdate(){
         vel = follower.velocity();
         vx = vel.vx;

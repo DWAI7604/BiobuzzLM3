@@ -24,6 +24,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Drivetrain;
 import org.firstinspires.ftc.teamcode.Utils.OpModeStorage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
+//TODO incorporate light response with flywheel/hood readiness
 public class Robot {
     //miscellaneous
     public Follower follower;
@@ -214,7 +215,7 @@ public class Robot {
                 intake.deenergise();
             }
         } else {
-            if (!(gamepad2.right_trigger_pressed) && !(gamepad2.left_trigger_pressed)) {
+            if (!(gamepad2.right_trigger_pressed && gamepad2.left_trigger_pressed)) {
                 if (gamepad2.right_trigger_pressed)
                     intake.in();
                 else if (gamepad2.left_trigger_pressed)
@@ -225,7 +226,7 @@ public class Robot {
         }
     }
     public void transferControl() {
-        if (!(gamepad2.right_trigger_pressed) && !(gamepad2.left_trigger_pressed)) {
+        if (!(gamepad2.right_trigger_pressed && gamepad2.left_trigger_pressed)) {
             if (gamepad1.right_trigger_pressed)
                 transfer.active();
             else

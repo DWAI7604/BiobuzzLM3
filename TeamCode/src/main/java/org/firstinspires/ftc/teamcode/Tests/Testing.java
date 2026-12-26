@@ -16,7 +16,6 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Hood;
 import org.firstinspires.ftc.teamcode.Mechanisms.Transfer.Blocker;
 import org.firstinspires.ftc.teamcode.Mechanisms.Transfer.Transfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.Turret;
-import org.firstinspires.ftc.teamcode.Utils.Utils;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Testing {
@@ -130,7 +129,7 @@ public class Testing {
             turret.update();
         }
         if (testHood) {            //hood
-
+            hoodTest();
         }
         if (testFlywheel) {        //flywheel
             flywheel.update();
@@ -151,6 +150,8 @@ public class Testing {
         telemetry.addData("B-Side", bSide);
         telemetry.addLine("");
     }
+
+    //depollinator
 
     public void depollinatorTest() {
         if (!bSide) {
@@ -196,6 +197,8 @@ public class Testing {
         telemetry.addData("Position", depollinator.servo().getPosition());
         telemetry.addData("Direction", depollinator.servo().servo().getDirection());
     }
+
+    //intake
 
     public void intakeTest() {
         if (!bSide) {
@@ -243,6 +246,8 @@ public class Testing {
         telemetry.addData("kP", intake.pidf().getP());
         telemetry.addData("kF", intake.pidf().getF());
     }
+
+    //transfer
 
     public void transferTest() {
         if (!bSide) {
@@ -308,6 +313,8 @@ public class Testing {
         telemetry.addData("kF", transfer.pidf().getF());
     }
 
+    //blocker
+
     public void blockerTest() {
         //basic tuning
         if (gamepad1.xWasPressed())
@@ -345,6 +352,8 @@ public class Testing {
         telemetry.addData("Position", blocker.servo().getPosition());
         telemetry.addData("Direction", blocker.servo().servo().getDirection());
     }
+
+    //turret manual
 
     public void turretManualTest() {
         if (!bSide) {
@@ -389,6 +398,8 @@ public class Testing {
         telemetry.addData("Angle", turret.getAngle());
     }
 
+    //turret auto
+
     public void turretAutoTest() {
         if (!bSide) {
             turret.controlAngle();
@@ -412,6 +423,46 @@ public class Testing {
         telemetry.addLine("");
         telemetry.addData("Position", turret.getPosition());
         telemetry.addData("Angle", turret.getAngle());
+    }
+
+    //hood
+
+    public void hoodTest() {
+        //basic tuning
+        if (gamepad1.xWasPressed())
+            hood.setTarget(0);
+        else if (gamepad1.bWasPressed())
+            hood.setTarget(1);
+        else if (gamepad1.aWasPressed())
+            hood.setTarget(0.5);
+
+        //position tuning
+        else if (gamepad1.dpadRightWasPressed())
+            hood.setTarget(hood.getTarget() + 0.01);
+        else if (gamepad1.dpadLeftWasPressed())
+            hood.setTarget(hood.getTarget() - 0.01);
+
+        else if (gamepad1.dpadUpWasPressed())
+            hood.setTarget(hood.getTarget() + 0.1);
+        else if (gamepad1.dpadDownWasPressed())
+            hood.setTarget(hood.getTarget() - 0.1);
+
+        //fine tuning
+        else if (gamepad1.right_trigger_pressed)
+            hood.servo().setDirection(Servo.Direction.FORWARD);
+        else if (gamepad1.left_trigger_pressed)
+            hood.servo().setDirection(Servo.Direction.REVERSE);
+
+        else if (gamepad1.leftStickButtonWasPressed())
+            hood.setMin(hood.servo().getPosition());
+        else if (gamepad1.rightStickButtonWasPressed())
+            hood.setMax(hood.servo().getPosition());
+
+        telemetry.addLine("");
+        telemetry.addLine("          Hood");
+        telemetry.addLine("");
+        telemetry.addData("Position", hood.servo().getPosition());
+        telemetry.addData("Direction", hood.servo().servo().getDirection());
     }
 
 }

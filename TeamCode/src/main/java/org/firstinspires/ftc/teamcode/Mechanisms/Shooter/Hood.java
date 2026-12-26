@@ -10,10 +10,13 @@ import org.firstinspires.ftc.teamcode.Utils.Utils;
 
 public class Hood {
     HwServo servo;
+    public HwServo servo() {return servo;}
 
     //servo ranges
     final double MIN_RANGE = 0.6;
     final double MAX_RANGE = 0.95;
+    double min = MIN_RANGE;
+    double max = MAX_RANGE;
 
     //idle position while not shooting
     final double IDLE = 0.8;
@@ -34,9 +37,22 @@ public class Hood {
         cmdActive = instant(this::active);
     }
 
-    public void setTarget(double t) {target = t;}
+    public void setTarget(double t) {
+        target = t;
+        setPosition(target);
+    }
+    public double getTarget() {return target;}
 
-    public void setPosition(double p) {servo.setPosition(p);}
+    private void setPosition(double p) {servo.setPosition(p);}
+
+    public void setMin(double m) {
+        min = m;
+        servo.setRange(min, max);
+    }
+    public void setMax(double m) {
+        max = m;
+        servo.setRange(min, max);
+    }
 
     public void idle() {setPosition(IDLE);}
     public void active() {setPosition(Utils.getHoodTarget());}

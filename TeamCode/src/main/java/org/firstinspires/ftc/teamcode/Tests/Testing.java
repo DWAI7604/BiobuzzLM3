@@ -16,6 +16,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Hood;
 import org.firstinspires.ftc.teamcode.Mechanisms.Transfer.Blocker;
 import org.firstinspires.ftc.teamcode.Mechanisms.Transfer.Transfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.Turret;
+import org.firstinspires.ftc.teamcode.Utils.Utils;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Testing {
@@ -119,15 +120,19 @@ public class Testing {
         }
 
         if (testShooter) {
+            drivetrain = new Drivetrain(follower, gamepad1, telemetry);
             intake = new Intake(hardwareMap.get(DcMotorEx.class, "intake"));
             transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
             blocker = new Blocker(hardwareMap.get(Servo.class, "blocker"));
+            turret = new Turret(hardwareMap.get(Servo.class, "turret1"),
+                    hardwareMap.get(Servo.class, "turret2"));
             hood = new Hood(hardwareMap.get(Servo.class, "hood"));
             flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheel1"),
                     hardwareMap.get(DcMotorEx.class, "flywheel2"));
 
             intake.deenergise();
             transfer.deenergise();
+            turret.idle();
             blocker.lower();
             hood.idle();
             flywheel.control();
@@ -185,9 +190,11 @@ public class Testing {
         }
 
         if (testShooter) {
+            drivetrain.loop();
             shooterTest();
             intake.update();
             transfer.update();
+            turret.update();
             flywheel.update();
         }
 
@@ -650,11 +657,15 @@ public class Testing {
         else if (gamepad1.aWasPressed())
             intake.deenergise();
 
+        //turret
+        turret.active();
+
         telemetry.addLine("");
         telemetry.addLine("          Shooter");
         telemetry.addLine("");
         telemetry.addData("Ready", flywheel.isReady());
         telemetry.addData("Target Velocity", flywheel.getTarget());
         telemetry.addData("Hood Position", hood.servo().getPosition());
+        telemetry.addData("Distance", Utils.getHiveDistance());
     }
 }

@@ -42,7 +42,7 @@ public class Intake {
     double endLerp;
     double target;
 
-    final double DEENEGISE = 0.0001;
+    final double DEENERGISE = 0.0001;
     final double IN = 2500;
     final double OUT = -2500;
     final double OUT_TIME = 0.75;
@@ -56,7 +56,7 @@ public class Intake {
     public Intake(DcMotorEx m) {
         motor = new HwMotor(m);
         motor.setDirection(DcMotorSimple.Direction.REVERSE);
-        motor.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
+        motor.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.FLOAT);
 
         timer = new Timer();
 
@@ -74,7 +74,7 @@ public class Intake {
         //binary search based on the lengths of the name of the enum
         return m.toString().length() < 4 ?
                 (m.toString().length() < 3 ? IN : OUT)
-                : (m.toString().length() > 7 ? DEENEGISE : 0);
+                : (m.toString().length() > 7 ? DEENERGISE : 0);
     }
 
     private void lerpTo(Mode m) { //finds vars to spend the right amount of time lerping, sets mode and resets timer to initiate the lerp

@@ -34,8 +34,8 @@ public class Controller {
     public Controller(HwMotor motor1, HwMotor motor2) {
         motor1.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         motor2.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        motor1.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.FLOAT);
-        motor2.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.FLOAT);
+        motor1.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
+        motor2.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
 
         kalman = new KalmanFilter(MODEL_COVARIANCE, DATA_COVARIANCE);
         pidf = new PIDFController(kP, kI, kD, kF);

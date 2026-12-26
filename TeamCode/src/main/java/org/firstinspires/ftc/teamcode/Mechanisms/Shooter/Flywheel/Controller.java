@@ -31,7 +31,9 @@ public class Controller {
     double filteredVelocity;
     public double output;
 
-    public Controller(HwMotor motor1, HwMotor motor2) {
+    public Controller(HwMotor m1, HwMotor m2) {
+        motor1 = m1;
+        motor2 = m2;
         motor1.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         motor2.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         motor1.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);

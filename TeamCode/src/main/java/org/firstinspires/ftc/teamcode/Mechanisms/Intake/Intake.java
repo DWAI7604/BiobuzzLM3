@@ -59,6 +59,7 @@ public class Intake {
         motor.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.FLOAT);
 
         timer = new Timer();
+        lerpTimer = new Timer();
 
         pidf = new PIDFController(1, 0.5, 0, 0);
 
@@ -72,9 +73,10 @@ public class Intake {
     private double getModeVelocity(Mode m) { //finds the corresponding velocity to each mode
         //stupidest most dumb possible way to find the velocity
         //binary search based on the lengths of the name of the enum
-        return m.toString().length() < 4 ?
-                (m.toString().length() < 3 ? IN : OUT)
-                : (m.toString().length() > 7 ? DEENERGISE : 0);
+        return m == Mode.IN ? IN
+                : (m == Mode.OUT ? OUT
+                   : (m == Mode.DEENERGISED ? DEENERGISE
+                      : 0.0));
     }
 
     private void lerpTo(Mode m) { //finds vars to spend the right amount of time lerping, sets mode and resets timer to initiate the lerp

@@ -55,7 +55,7 @@ public class Robot {
 
     public Robot(HardwareMap hamp, Gamepad gp1, Gamepad gp2, Telemetry tlm) {
         //miscellaneous
-        follower = Constants.create(hardwareMap);
+        follower = Constants.create(hamp);
 
         hardwareMap = hamp;
         gamepad1 = gp1;

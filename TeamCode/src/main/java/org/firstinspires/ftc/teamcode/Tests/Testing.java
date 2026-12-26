@@ -29,6 +29,7 @@ public class Testing {
     final boolean testHood         = false;
     final boolean testFlywheel     = false;
     final boolean testLight        = false;
+    final boolean testShooter      = false;
 
     //miscellaneous
     HardwareMap hardwareMap;
@@ -107,7 +108,7 @@ public class Testing {
                     hardwareMap.get(DcMotorEx.class, "flywheel2"));
 
             flywheel.control();
-            flywheel.setTarget(0.0001);
+            flywheel.setTarget(0);
             flywheel.controller().setPIDF(1,0,0,0);
         }
 
@@ -115,6 +116,22 @@ public class Testing {
             light = new Light(hardwareMap.get(Servo.class, "light"));
 
             light.off();
+        }
+
+        if (testShooter) {
+            intake = new Intake(hardwareMap.get(DcMotorEx.class, "intake"));
+            transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
+            blocker = new Blocker(hardwareMap.get(Servo.class, "blocker"));
+            hood = new Hood(hardwareMap.get(Servo.class, "hood"));
+            flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheel1"),
+                    hardwareMap.get(DcMotorEx.class, "flywheel2"));
+
+            intake.deenergise();
+            transfer.deenergise();
+            blocker.lower();
+            hood.idle();
+            flywheel.control();
+            flywheel.setTarget(0);
         }
     }
 
@@ -165,6 +182,13 @@ public class Testing {
         if (testLight) {           //light
             lightTest();
             light.update();
+        }
+
+        if (testShooter) {
+            shooterTest();
+            intake.update();
+            transfer.update();
+            flywheel.update();
         }
 
         follower.update();
@@ -558,6 +582,8 @@ public class Testing {
         telemetry.addData("kF", flywheel.controller().getF());
     }
 
+    //light
+
     public void lightTest() {
         if (!bSide) {
             if (gamepad1.bWasPressed())
@@ -582,5 +608,53 @@ public class Testing {
         telemetry.addLine("          Light");
         telemetry.addLine("");
         telemetry.addData("Position (colour)", light.getTarget());
+    }
+
+    //shooter
+
+    public void shooterTest() {
+        if (gamepad1.right_trigger_pressed) { //shooting
+            intake.in();
+            transfer.active();
+            blocker.raise();
+        } else if (gamepad1.left_trigger_pressed) { //stopping
+            intake.deenergise();
+            transfer.deenergise();
+            flywheel.deenergise();
+        } else {
+            transfer.idle();
+            blocker.lower();
+        }
+
+        //flywheel
+        if (gamepad1.dpadUpWasPressed())
+            flywheel.setTarget(flywheel.getTarget() + 10);
+        else if (gamepad1.dpadDownWasPressed())
+            flywheel.setTarget(flywheel.getTarget() - 10);
+
+        //hood
+        else if (gamepad1.dpadRightWasPressed())
+            hood.setTarget(hood.getTarget() + 0.01);
+        else if (gamepad1.dpadLeftWasPressed())
+            hood.setTarget(hood.getTarget() - 0.01);
+
+        //transfer
+        else if (gamepad1.rightBumperWasPressed())
+            transfer.setActive(transfer.getActive() + 0.05);
+        else if (gamepad1.leftBumperWasPressed())
+            transfer.setActive(transfer.getActive() - 0.05);
+
+        //intake
+        else if (gamepad1.bWasPressed())
+            intake.in();
+        else if (gamepad1.aWasPressed())
+            intake.deenergise();
+
+        telemetry.addLine("");
+        telemetry.addLine("          Shooter");
+        telemetry.addLine("");
+        telemetry.addData("Ready", flywheel.isReady());
+        telemetry.addData("Target Velocity", flywheel.getTarget());
+        telemetry.addData("Hood Position", hood.servo().getPosition());
     }
 }

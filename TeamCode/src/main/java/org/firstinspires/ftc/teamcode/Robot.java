@@ -215,6 +215,7 @@ public class Robot {
                 intake.deenergise();
             }
         } else {
+            //Allows intake control as long as both triggers are not presses together
             if (!(gamepad2.right_trigger_pressed && gamepad2.left_trigger_pressed)) {
                 if (gamepad2.right_trigger_pressed)
                     intake.in();
@@ -259,6 +260,11 @@ public class Robot {
             turret.idle();
             hood.idle();
             flywheel.idle();
+        }
+
+        //Updates light readiness while in shooting || aiming mode
+        if (gamepad1.left_trigger_pressed || gamepad1.right_trigger_pressed) {
+            light.setReadiness(flywheel.isReady());
         }
     }
 

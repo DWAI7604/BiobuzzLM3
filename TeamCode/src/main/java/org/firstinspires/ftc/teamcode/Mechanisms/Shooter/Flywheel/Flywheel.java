@@ -109,7 +109,7 @@ public class Flywheel {
     public void charge() {setMode(Mode.CHARGE);}
 
     public boolean isReady() {
-        return Math.abs(controller().getFilteredVelocity() - target) < 25;
+        return Math.abs(getError()) < 25;
     }
     public double getError() {return controller.getFilteredVelocity() - target;}
 }

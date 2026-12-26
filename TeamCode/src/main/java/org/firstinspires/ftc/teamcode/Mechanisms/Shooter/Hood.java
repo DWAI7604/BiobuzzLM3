@@ -57,7 +57,6 @@ public class Hood {
     public void idle() {setPosition(IDLE);}
     public void active() {setPosition(Utils.getHoodTarget());}
 
-    public boolean isReady() {
-        return Math.abs(servo.getPosition() - target) < 0.05;
-    }
+    //Commented out because the Servo will always think its at the right position
+    //public boolean isReady() {return Math.abs(servo.getPosition() - target) < 0.05;}
 }

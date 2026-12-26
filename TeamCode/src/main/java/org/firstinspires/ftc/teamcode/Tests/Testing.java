@@ -163,6 +163,7 @@ public class Testing {
         }
 
         if (testLight) {           //light
+            lightTest();
             light.update();
         }
 
@@ -555,5 +556,31 @@ public class Testing {
         telemetry.addData("kI", flywheel.controller().getI());
         telemetry.addData("kD", flywheel.controller().getD());
         telemetry.addData("kF", flywheel.controller().getF());
+    }
+
+    public void lightTest() {
+        if (!bSide) {
+            if (gamepad1.bWasPressed())
+                light.reactive();
+            else if (gamepad1.xWasPressed())
+                light.endgame();
+            else if (gamepad1.aWasPressed())
+                light.off();
+            else if (gamepad1.yWasPressed())
+                light.auto();
+        } else {
+            double rx = gamepad1.right_stick_x;
+            double ry = gamepad1.right_stick_y;
+
+            double angle = Math.toDegrees(Math.atan2(ry, rx));
+            double colour = Math.abs(angle) / 180;
+
+            light.setTarget(colour);
+        }
+
+        telemetry.addLine("");
+        telemetry.addLine("          Light");
+        telemetry.addLine("");
+        telemetry.addData("Position (colour)", light.getTarget());
     }
 }

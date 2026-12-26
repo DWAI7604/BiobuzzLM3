@@ -88,4 +88,6 @@ public class Light {
     public void auto() {setMode(Mode.AUTO);}
     public void reactive() {setMode(Mode.REACTIVE);}
     public void endgame() {setMode(Mode.ENDGAME);}
+
+    public double getTarget() {return target;}
 }

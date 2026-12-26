@@ -28,7 +28,7 @@ public class Flywheel {
     Mode mode;
 
     //idle velocity
-    final double IDLE = 2000;
+    final double IDLE = 1500;
 
     double target;
     double lastTarget;
@@ -98,7 +98,7 @@ public class Flywheel {
             lastTarget = t;
         }
     }
-
+    public double getTarget() {return target;}
     private void setMode(Mode m) {mode = m;}
 
     public void stop() {setMode(Mode.STOPPED);}
@@ -109,6 +109,7 @@ public class Flywheel {
     public void charge() {setMode(Mode.CHARGE);}
 
     public boolean isReady() {
-        return Math.abs(controller().getFilteredVelocity()) - target < 25;
+        return Math.abs(controller().getFilteredVelocity() - target) < 25;
     }
+    public double getError() {return controller.getFilteredVelocity() - target;}
 }

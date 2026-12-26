@@ -146,4 +146,5 @@ public class Intake {
     public void out() {lerpTo(Mode.OUT);}
 
     public double getFilteredVelocity() {return motor.getFilteredVelocity();}
+    public double getError() {return motor.getFilteredVelocity() - target;}
 }

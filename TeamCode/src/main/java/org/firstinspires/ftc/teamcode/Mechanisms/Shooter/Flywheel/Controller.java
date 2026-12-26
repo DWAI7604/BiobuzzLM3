@@ -12,6 +12,7 @@ public class Controller {
 
     KalmanFilter kalman;
     PIDFController pidf;
+    public PIDFController pidf() {return pidf;}
 
     //kalman vars
     final double MODEL_COVARIANCE = 6;
@@ -48,6 +49,26 @@ public class Controller {
 
         pidf.setPIDF(kP, kI, kD, kF);
     }
+    public void setP(double p) {
+        kP = p;
+        pidf.setP(p);
+    }
+    public double getP() {return kP;}
+    public void setI(double i) {
+        kI = i;
+        pidf.setI(i);
+    }
+    public double getI() {return kI;}
+    public void setD(double d) {
+        kD = d;
+        pidf.setD(d);
+    }
+    public double getD() {return kD;}
+    public void setF(double f) {
+        kF = f;
+        pidf.setF(f);
+    }
+    public double getF() {return kF;}
 
     public void setTarget(double t) {
         target = t;

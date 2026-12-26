@@ -101,4 +101,5 @@ public class Transfer {
     public double getActive() {return ACTIVE;}
 
     public double getFilteredVelocity() {return motor.getFilteredVelocity();}
+    public double getError() {return motor.getFilteredVelocity() - target;}
 }

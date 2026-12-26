@@ -19,7 +19,6 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Turret;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Testing {
-
     final boolean testDrivetrain   = false;
     final boolean testDepollinator = false;
     final boolean testIntake       = false;
@@ -61,43 +60,62 @@ public class Testing {
         telemetry = tlm;
         follower = Constants.create(hamp);
 
-        drivetrain = new Drivetrain(follower, gamepad1, telemetry);
-
         //mechanisms
-        depollinator = new Depollinator(hardwareMap.get(Servo.class, "depollinator"));
-        intake = new Intake(hardwareMap.get(DcMotorEx.class, "intake"));
-        transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
-        blocker = new Blocker(hardwareMap.get(Servo.class, "blocker"));
-        turret = new Turret(hardwareMap.get(Servo.class, "turret1"),
-                hardwareMap.get(Servo.class, "turret2"));
-        hood = new Hood(hardwareMap.get(Servo.class, "hood"));
-        flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheel1"),
-                hardwareMap.get(DcMotorEx.class, "flywheel2"));
-        light = new Light(hardwareMap.get(Servo.class, "light"));
+        if (testDrivetrain)
+            drivetrain = new Drivetrain(follower, gamepad1, telemetry);
 
-        //init stuff
-        depollinator.setMin(0);
-        depollinator.setMax(1);
-        depollinator.control();
-        depollinator.setTarget(0);
+        if (testDepollinator) {
+            depollinator = new Depollinator(hardwareMap.get(Servo.class, "depollinator"));
 
-        intake.control();
-        intake.setTarget(0);
+            depollinator.control();
+            depollinator.setMin(0);
+            depollinator.setMax(1);
+            depollinator.setTarget(0);
+        }
 
-        transfer.control();
-        transfer.deenergise();
+        if (testIntake) {
+            intake = new Intake(hardwareMap.get(DcMotorEx.class, "intake"));
 
-        blocker.lower();
+            intake.control();
+            intake.setTarget(0);
+        }
 
-        turret.controlPosition();
-        turret.setTarget(0);
+        if (testTransfer) {
+            transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
 
-        hood.idle();
+            transfer.control();
+            transfer.setTarget(0);
+        }
 
-        flywheel.control();
-        flywheel.setTarget(0.0001);
+        if (testBlocker) {
+            blocker = new Blocker(hardwareMap.get(Servo.class, "blocker"));
 
-        light.off();
+            blocker.lower();
+        }
+
+        if (testAutoTurret || testManualTurret) {
+            turret = new Turret(hardwareMap.get(Servo.class, "turret1"),
+                    hardwareMap.get(Servo.class, "turret2"));
+        }
+
+        if (testHood) {
+            hood = new Hood(hardwareMap.get(Servo.class, "hood"));
+        }
+
+        if (testFlywheel) {
+            flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheel1"),
+                    hardwareMap.get(DcMotorEx.class, "flywheel2"));
+
+            flywheel.control();
+            flywheel.setTarget(0.0001);
+            flywheel.controller().setPIDF(1,0,0,0);
+        }
+
+        if (testLight) {
+            light = new Light(hardwareMap.get(Servo.class, "light"));
+
+            light.off();
+        }
     }
 
     public void loop() {
@@ -105,35 +123,45 @@ public class Testing {
 
         if (testDrivetrain)        //drivetrain
             drivetrain.loop();
+
         if (testDepollinator) {    //depollinator
             depollinatorTest();
             depollinator.update();
         }
+
         if (testIntake) {          //intake
             intakeTest();
             intake.update();
         }
+
         if (testTransfer) {        //transfer
             transferTest();
             transfer.update();
         }
+
         if (testBlocker) {         //blocker
             blockerTest();
         }
+
         if (testManualTurret) {    //manual turret
             turretManualTest();
             turret.update();
         }
+
         if (testAutoTurret) {      //auto turret
             turretAutoTest();
             turret.update();
         }
+
         if (testHood) {            //hood
             hoodTest();
         }
+
         if (testFlywheel) {        //flywheel
+            flywheelTest();
             flywheel.update();
         }
+
         if (testLight) {           //light
             light.update();
         }
@@ -243,6 +271,7 @@ public class Testing {
         telemetry.addData("Target Velocity", intake.getTarget());
         telemetry.addData("Filtered Velocity", intake.getFilteredVelocity());
         telemetry.addData("Measured Velocity", intake.motor().getVelocity());
+        telemetry.addData("Error", intake.getError());
         telemetry.addData("kP", intake.pidf().getP());
         telemetry.addData("kF", intake.pidf().getF());
     }
@@ -306,6 +335,7 @@ public class Testing {
         telemetry.addData("Target Velocity", transfer.getTarget());
         telemetry.addData("Filtered Velocity", transfer.getFilteredVelocity());
         telemetry.addData("Measured Velocity", transfer.motor().getVelocity());
+        telemetry.addData("Error", transfer.getError());
         telemetry.addData("State", transferState);
         telemetry.addData("Idle", transfer.getIdle());
         telemetry.addData("Active", transfer.getActive());
@@ -465,4 +495,65 @@ public class Testing {
         telemetry.addData("Direction", hood.servo().servo().getDirection());
     }
 
+    //flywheel
+
+    public void flywheelTest() {
+        if (!bSide) {
+            //basic tuning
+            if (gamepad1.bWasPressed())
+                flywheel.setTarget(2000);
+            else if (gamepad1.xWasPressed())
+                flywheel.setTarget(1500);
+            else if (gamepad1.aWasPressed())
+                flywheel.setTarget(0);
+
+            //velocity tuning
+            else if (gamepad1.dpadRightWasPressed())
+                flywheel.setTarget(flywheel.getTarget() + 10);
+            else if (gamepad1.dpadLeftWasPressed())
+                flywheel.setTarget(flywheel.getTarget() - 10);
+
+            else if (gamepad1.dpadUpWasPressed())
+                flywheel.setTarget(flywheel.getTarget() + 100);
+            else if (gamepad1.dpadDownWasPressed())
+                flywheel.setTarget(flywheel.getTarget() - 100);
+        }
+        else {
+            //kP
+            if (gamepad1.dpadUpWasPressed())
+                flywheel.controller().setP(flywheel.controller().getP() + 0.1);
+            else if (gamepad1.dpadDownWasPressed())
+                flywheel.controller().setP(flywheel.controller().getP() - 0.1);
+
+            //kI
+            if (gamepad1.leftBumperWasPressed())
+                flywheel.controller().setI(flywheel.controller().getI() + 0.1);
+            else if (gamepad1.leftTriggerWasPressed())
+                flywheel.controller().setI(flywheel.controller().getI() - 0.1);
+
+            //kD
+            if (gamepad1.rightBumperWasPressed())
+                flywheel.controller().setD(flywheel.controller().getD() + 0.1);
+            else if (gamepad1.rightTriggerWasPressed())
+                flywheel.controller().setD(flywheel.controller().getD() - 0.1);
+
+            //kF
+            else if (gamepad1.dpadRightWasPressed())
+                flywheel.controller().setF(flywheel.controller().getF() + 0.1);
+            else if (gamepad1.dpadLeftWasPressed())
+                flywheel.controller().setF(flywheel.controller().getF() - 0.1);
+        }
+
+        telemetry.addLine("");
+        telemetry.addLine("          Flywheel");
+        telemetry.addLine("");
+        telemetry.addData("Target Velocity", flywheel.getTarget());
+        telemetry.addData("Filtered Velocity", flywheel.controller().getFilteredVelocity());
+        telemetry.addData("Measured Velocity", flywheel.motors()[0].getVelocity());
+        telemetry.addData("Error", flywheel.getError());
+        telemetry.addData("kP", flywheel.controller().getP());
+        telemetry.addData("kI", flywheel.controller().getI());
+        telemetry.addData("kD", flywheel.controller().getD());
+        telemetry.addData("kF", flywheel.controller().getF());
+    }
 }

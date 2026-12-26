@@ -76,7 +76,7 @@ public class Turret {
     }
     public void setTarget(double t) {target = t;}
 
-    public void setMode(Mode m) {mode = m;}
+    private void setMode(Mode m) {mode = m;}
 
     public double getPosition() {return servo1.getPosition();}
     public double getAngle() {return lastAngle;}

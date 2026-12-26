@@ -81,7 +81,7 @@ public class Light {
 
     public void setReadiness(boolean r) {shooterReady = r;}
     public void setTarget(double t) {target = t;}
-    public void setMode(Mode m) {mode = m;}
+    private void setMode(Mode m) {mode = m;}
 
     public void off() {setMode(Mode.OFF);}
     public void control() {setMode(Mode.CONTROL);}

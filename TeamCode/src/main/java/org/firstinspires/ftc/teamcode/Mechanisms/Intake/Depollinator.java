@@ -62,7 +62,7 @@ public class Depollinator {
     }
 
     public void setTarget(double t) {target = t;}
-    public void setMode(Mode m) {mode = m;}
+    private void setMode(Mode m) {mode = m;}
 
     public void control() {setMode(Mode.CONTROLLED);}
     public void lower() {setMode(Mode.LOWERED);}

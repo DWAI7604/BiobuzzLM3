@@ -339,5 +339,32 @@ public class Testing {
         telemetry.addData("Direction", blocker.servo().servo().getDirection());
     }
 
+    public void turretManualTest() {
+        if (!bSide) {
+            turret.controlPosition();
 
+            //basic tuning
+            if (gamepad1.bWasPressed())
+                turret.setTarget(1);
+            else if (gamepad1.xWasPressed())
+                turret.setTarget(0);
+            else if (gamepad1.aWasPressed())
+                turret.setTarget(0.5);
+
+            //position tuning
+            else if (gamepad1.dpadRightWasPressed())
+                turret.incriment(1);
+            else if (gamepad1.dpadLeftWasPressed())
+                turret.incriment(-1);
+
+            else if (gamepad1.dpadUpWasPressed())
+                turret.incriment(10);
+            else if (gamepad1.dpadDownWasPressed())
+                turret.incriment(-10);
+        }
+        else {
+            turret.controlAngle();
+
+        }
+    }
 }

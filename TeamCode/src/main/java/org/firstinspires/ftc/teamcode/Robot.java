@@ -263,10 +263,10 @@ public class Robot {
 
     public void lightControl() {
         if (gamepad1.bWasPressed())
-            light.setMode(Light.Mode.OFF);
+            light.off();
         else if (gamepad1.aWasPressed())
-            light.setMode(Light.Mode.REACTIVE);
+            light.reactive();
         else if (gamepad1.xWasPressed())
-            light.setMode(Light.Mode.ENDGAME);
+            light.endgame();
     }
 }

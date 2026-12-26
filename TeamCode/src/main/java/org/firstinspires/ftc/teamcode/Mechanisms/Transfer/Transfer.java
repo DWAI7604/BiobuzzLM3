@@ -86,7 +86,7 @@ public class Transfer {
     public void setTarget(double t) {target = t;}
     public double getTarget() {return target;}
 
-    public void setMode(Mode m) {mode = m;}
+    private void setMode(Mode m) {mode = m;}
 
     public void stop() {setMode(Mode.STOPPED);}
     public void deenergise() {setMode(Mode.DEENERGISED);}

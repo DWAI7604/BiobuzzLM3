@@ -99,7 +99,7 @@ public class Flywheel {
         }
     }
 
-    public void setMode(Mode m) {mode = m;}
+    private void setMode(Mode m) {mode = m;}
 
     public void stop() {setMode(Mode.STOPPED);}
     public void deenergise() {setMode(Mode.DEENERGISED);}

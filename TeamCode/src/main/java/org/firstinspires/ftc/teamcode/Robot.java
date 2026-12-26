@@ -26,7 +26,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Robot {
     //miscellaneous
-    Follower follower;
+    public Follower follower;
     HardwareMap hardwareMap;
     Gamepad gamepad1;
     Gamepad gamepad2;

@@ -16,6 +16,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Hood;
 import org.firstinspires.ftc.teamcode.Mechanisms.Transfer.Blocker;
 import org.firstinspires.ftc.teamcode.Mechanisms.Transfer.Transfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.Turret;
+import org.firstinspires.ftc.teamcode.Utils.Utils;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Testing {
@@ -25,7 +26,8 @@ public class Testing {
     final boolean testIntake       = false;
     final boolean testTransfer     = false;
     final boolean testBlocker      = false;
-    final boolean testTurret       = false;
+    final boolean testManualTurret = false;
+    final boolean testAutoTurret   = false;
     final boolean testHood         = false;
     final boolean testFlywheel     = false;
     final boolean testLight        = false;
@@ -119,7 +121,12 @@ public class Testing {
         if (testBlocker) {         //blocker
             blockerTest();
         }
-        if (testTurret) {          //turret
+        if (testManualTurret) {    //manual turret
+            turretManualTest();
+            turret.update();
+        }
+        if (testAutoTurret) {      //auto turret
+            turretAutoTest();
             turret.update();
         }
         if (testHood) {            //hood
@@ -365,6 +372,46 @@ public class Testing {
         else {
             turret.controlAngle();
 
+            if (gamepad1.bWasPressed())
+                turret.setTarget(180);
+            else if (gamepad1.xWasPressed())
+                turret.setAngle(0);
+            else if (gamepad1.aWasPressed())
+                turret.setAngle(90);
+            else if (gamepad1.yWasPressed())
+                turret.setAngle(-90);
         }
+
+        telemetry.addLine("");
+        telemetry.addLine("          Turret");
+        telemetry.addLine("");
+        telemetry.addData("Position", turret.getPosition());
+        telemetry.addData("Angle", turret.getAngle());
     }
+
+    public void turretAutoTest() {
+        if (!bSide) {
+            turret.controlAngle();
+
+            double rx = gamepad1.right_stick_x;
+            double ry = gamepad1.right_stick_y;
+            double a = Math.toDegrees(Math.atan2(ry, rx));
+            if (a >= 180){
+                a = -360 + a;
+            }
+            turret.setTarget(a);
+        } else {
+            if (gamepad1.bWasPressed())
+                turret.active();
+            else if (gamepad1.aWasPressed())
+                turret.idle();
+        }
+
+        telemetry.addLine("");
+        telemetry.addLine("          Turret");
+        telemetry.addLine("");
+        telemetry.addData("Position", turret.getPosition());
+        telemetry.addData("Angle", turret.getAngle());
+    }
+
 }

@@ -84,6 +84,7 @@ public class Drivetrain{
 
     public void loop(){
         driveControl();
+        positionUpdate();
         odometryReset();
         driveTelemetry();
     }

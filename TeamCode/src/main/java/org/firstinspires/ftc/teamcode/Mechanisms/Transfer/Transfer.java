@@ -26,9 +26,9 @@ public class Transfer {
     }
     Mode mode;
 
-    final double IDLE = 1000;
-    final double ACTIVE = 1800;
-    final double OUT = -2500;
+    double IDLE = 1000;
+    double ACTIVE = 1800;
+    final double OUT = -2000;
 
     double target;
 
@@ -94,4 +94,11 @@ public class Transfer {
     public void idle() {setMode(Mode.IDLE);}
     public void active() {setMode(Mode.ACTIVE);}
     public void out() {setMode(Mode.OUT);}
+
+    public void setIdle(double v) {IDLE = v;}
+    public void setActive(double v) {ACTIVE = v;}
+    public double getIdle() {return IDLE;}
+    public double getActive() {return ACTIVE;}
+
+    public double getFilteredVelocity() {return motor.getFilteredVelocity();}
 }

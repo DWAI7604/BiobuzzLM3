@@ -50,6 +50,8 @@ public class Testing {
 
     boolean bSide = false;
 
+    String transferState;
+
     public Testing(HardwareMap hamp, Gamepad gp1, Gamepad gp2, Telemetry tlm) {
         //miscellaneous
         hardwareMap = hamp;
@@ -152,6 +154,7 @@ public class Testing {
 
     public void depollinatorTest() {
         if (!bSide) {
+            //basic tuning
             if (gamepad1.xWasPressed())
                 depollinator.setTarget(0);
             else if (gamepad1.bWasPressed())
@@ -159,6 +162,7 @@ public class Testing {
             else if (gamepad1.aWasPressed())
                 depollinator.setTarget(0.5);
 
+            //position tuning
             else if (gamepad1.dpadRightWasPressed())
                 depollinator.setTarget(depollinator.getTarget() + 0.01);
             else if (gamepad1.dpadLeftWasPressed())
@@ -169,6 +173,7 @@ public class Testing {
             else if (gamepad1.dpadDownWasPressed())
                 depollinator.setTarget(depollinator.getTarget() - 0.1);
 
+            //fine tuning
             else if (gamepad1.right_trigger_pressed)
                 depollinator.servo().setDirection(Servo.Direction.FORWARD);
             else if (gamepad1.left_trigger_pressed)
@@ -180,6 +185,7 @@ public class Testing {
                 depollinator.setMin(depollinator.getTarget());
 
         } else {
+            //real test
             if (gamepad1.aWasPressed())
                 depollinator.toggle();
         }
@@ -193,27 +199,39 @@ public class Testing {
 
     public void intakeTest() {
         if (!bSide) {
+            //basic tuning
             if (gamepad1.bWasPressed())
-                intake.setTarget(2500);
+                intake.setTarget(2000);
             else if (gamepad1.xWasPressed())
-                intake.setTarget(-2500);
+                intake.setTarget(-2000);
             else if (gamepad1.aWasPressed())
                 intake.setTarget(0);
 
+            //velocity tuning
             else if (gamepad1.dpadRightWasPressed())
                 intake.setTarget(intake.getTarget() + 100);
             else if (gamepad1.dpadLeftWasPressed())
                 intake.setTarget(intake.getTarget() - 100);
-        } else {
-            if (gamepad1.dpadUpWasPressed())
+
+            //pidf tuning
+            if (gamepad1.leftBumperWasPressed())
                 intake.pidf().setP(intake.pidf().getP() + 0.1);
-            else if (gamepad1.dpadUpWasPressed())
+            else if (gamepad1.leftTriggerWasPressed())
                 intake.pidf().setP(intake.pidf().getP() - 0.1);
 
-            else if (gamepad1.dpadRightWasPressed())
+            else if (gamepad1.rightBumperWasPressed())
                 intake.pidf().setF(intake.pidf().getF() + 0.1);
-            else if (gamepad1.dpadLeftWasPressed())
+            else if (gamepad1.rightTriggerWasPressed())
                 intake.pidf().setF(intake.pidf().getF() - 0.1);
+
+        } else {
+            //real test
+            if (gamepad1.bWasPressed())
+                intake.in();
+            else if (gamepad1.xWasPressed())
+                intake.out();
+            else if (gamepad1.aWasPressed())
+                intake.deenergise();
         }
 
         telemetry.addLine("");
@@ -224,5 +242,69 @@ public class Testing {
         telemetry.addData("Measured Velocity", intake.motor().getVelocity());
         telemetry.addData("kP", intake.pidf().getP());
         telemetry.addData("kF", intake.pidf().getF());
+    }
+
+    public void transferTest() {
+        if (!bSide) {
+            transferState = "Controlled";
+
+            //basic tuning
+            if (gamepad1.bWasPressed())
+                transfer.setTarget(2000);
+            else if (gamepad1.xWasPressed())
+                transfer.setTarget(-2000);
+            else if (gamepad1.aWasPressed())
+                transfer.setTarget(0);
+
+            //velocity tuning
+            else if (gamepad1.dpadRightWasPressed())
+                transfer.setTarget(transfer.getTarget() + 100);
+            else if (gamepad1.dpadLeftWasPressed())
+                transfer.setTarget(transfer.getTarget() - 100);
+
+            //fine tuning
+            else if (gamepad1.leftStickButtonWasPressed())
+                transfer.setIdle(transfer.getTarget());
+            else if (gamepad1.rightStickButtonWasPressed())
+                transfer.setActive(transfer.getTarget());
+
+            //pidf tuning
+            else if (gamepad1.leftBumperWasPressed())
+                transfer.pidf().setP(transfer.pidf().getP() + 0.1);
+            else if (gamepad1.leftTriggerWasPressed())
+                transfer.pidf().setP(transfer.pidf().getP() - 0.1);
+
+            else if (gamepad1.rightBumperWasPressed())
+                transfer.pidf().setF(transfer.pidf().getF() + 0.1);
+            else if (gamepad1.rightTriggerWasPressed())
+                transfer.pidf().setF(transfer.pidf().getF() - 0.1);
+        } else {
+            //real test
+            if (gamepad1.bWasPressed()) {
+                transfer.idle();
+                transferState = "Idle";
+            } else if (gamepad1.yWasPressed()) {
+                transfer.active();
+                transferState = "Active";
+            } else if (gamepad1.bWasPressed()) {
+                transfer.out();
+                transferState = "Out";
+            } else if (gamepad1.aWasPressed()) {
+                transfer.deenergise();
+                transferState = "Deenergised";
+            }
+        }
+
+        telemetry.addLine("");
+        telemetry.addLine("          Transfer");
+        telemetry.addLine("");
+        telemetry.addData("Target Velocity", transfer.getTarget());
+        telemetry.addData("Filtered Velocity", transfer.getFilteredVelocity());
+        telemetry.addData("Measured Velocity", transfer.motor().getVelocity());
+        telemetry.addData("State", transferState);
+        telemetry.addData("Idle", transfer.getIdle());
+        telemetry.addData("Active", transfer.getActive());
+        telemetry.addData("kP", transfer.pidf().getP());
+        telemetry.addData("kF", transfer.pidf().getF());
     }
 }

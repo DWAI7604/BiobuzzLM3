@@ -102,40 +102,33 @@ public class Testing {
     public void loop() {
         bSideControl();
 
-        if (testDrivetrain)
+        if (testDrivetrain)        //drivetrain
             drivetrain.loop();
-
-        if (testDepollinator) {
+        if (testDepollinator) {    //depollinator
             depollinatorTest();
             depollinator.update();
         }
-
-        if (testIntake) {
+        if (testIntake) {          //intake
             intakeTest();
             intake.update();
         }
-
-        if (testTransfer) {
+        if (testTransfer) {        //transfer
+            transferTest();
             transfer.update();
         }
-
-        if (testBlocker) {
-
+        if (testBlocker) {         //blocker
+            blockerTest();
         }
-
-        if (testTurret) {
+        if (testTurret) {          //turret
             turret.update();
         }
-
-        if (testHood) {
+        if (testHood) {            //hood
 
         }
-
-        if (testFlywheel) {
+        if (testFlywheel) {        //flywheel
             flywheel.update();
         }
-
-        if (testLight) {
+        if (testLight) {           //light
             light.update();
         }
 
@@ -307,4 +300,44 @@ public class Testing {
         telemetry.addData("kP", transfer.pidf().getP());
         telemetry.addData("kF", transfer.pidf().getF());
     }
+
+    public void blockerTest() {
+        //basic tuning
+        if (gamepad1.xWasPressed())
+            blocker.lower();
+        else if (gamepad1.bWasPressed())
+            blocker.raise();
+        else if (gamepad1.aWasPressed())
+            blocker.control(0.5);
+
+        //position tuning
+        else if (gamepad1.dpadRightWasPressed())
+            blocker.increment(1);
+        else if (gamepad1.dpadLeftWasPressed())
+            blocker.increment(-1);
+
+        else if (gamepad1.dpadUpWasPressed())
+            blocker.increment(10);
+        else if (gamepad1.dpadDownWasPressed())
+            blocker.increment(-10);
+
+        //fine tuning
+        else if (gamepad1.right_trigger_pressed)
+            blocker.servo().setDirection(Servo.Direction.FORWARD);
+        else if (gamepad1.left_trigger_pressed)
+            blocker.servo().setDirection(Servo.Direction.REVERSE);
+
+        else if (gamepad1.leftStickButtonWasPressed())
+            blocker.setMin(blocker.servo().getPosition());
+        else if (gamepad1.rightStickButtonWasPressed())
+            blocker.setMax(blocker.servo().getPosition());
+
+        telemetry.addLine("");
+        telemetry.addLine("          Blocker");
+        telemetry.addLine("");
+        telemetry.addData("Position", blocker.servo().getPosition());
+        telemetry.addData("Direction", blocker.servo().servo().getDirection());
+    }
+
+
 }

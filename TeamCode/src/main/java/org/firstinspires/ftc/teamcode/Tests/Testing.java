@@ -300,6 +300,20 @@ public class Testing {
         telemetry.addLine("");
         telemetry.addLine("          Intake");
         telemetry.addLine("");
+
+        telemetry.addLine("Controls:");
+        telemetry.addLine("b: full in");
+        telemetry.addLine("x: full out");
+        telemetry.addLine("a: off");
+        telemetry.addLine("pad right/left: change velocity");
+        telemetry.addLine("left bumper/trigger: tune kP");
+        telemetry.addLine("right bumper/trigger: tune kF");
+        telemetry.addLine("b-side b: in");
+        telemetry.addLine("b-side x: out");
+        telemetry.addLine("b-side a: off");
+        telemetry.addLine("");
+
+        telemetry.addLine("Data:");
         telemetry.addData("Target Velocity", intake.getTarget());
         telemetry.addData("Filtered Velocity", intake.getFilteredVelocity());
         telemetry.addData("Measured Velocity", intake.motor().getVelocity());
@@ -352,7 +366,7 @@ public class Testing {
             } else if (gamepad1.yWasPressed()) {
                 transfer.active();
                 transferState = "Active";
-            } else if (gamepad1.bWasPressed()) {
+            } else if (gamepad1.xWasPressed()) {
                 transfer.out();
                 transferState = "Out";
             } else if (gamepad1.aWasPressed()) {
@@ -364,6 +378,21 @@ public class Testing {
         telemetry.addLine("");
         telemetry.addLine("          Transfer");
         telemetry.addLine("");
+
+        telemetry.addLine("Controls:");
+        telemetry.addLine("b: full in");
+        telemetry.addLine("x: full out");
+        telemetry.addLine("a: off");
+        telemetry.addLine("pad right/left: change velocity");
+        telemetry.addLine("left bumper/trigger: tune kP");
+        telemetry.addLine("right bumper/trigger: tune kF");
+        telemetry.addLine("b-side b: idle");
+        telemetry.addLine("b-side y: active");
+        telemetry.addLine("b-side b: out");
+        telemetry.addLine("b-side a: off");
+        telemetry.addLine("");
+
+        telemetry.addLine("Data:");
         telemetry.addData("Target Velocity", transfer.getTarget());
         telemetry.addData("Filtered Velocity", transfer.getFilteredVelocity());
         telemetry.addData("Measured Velocity", transfer.motor().getVelocity());

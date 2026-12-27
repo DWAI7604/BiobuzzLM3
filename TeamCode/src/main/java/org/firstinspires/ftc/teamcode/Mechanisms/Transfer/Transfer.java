@@ -42,7 +42,7 @@ public class Transfer {
     public Transfer(DcMotorEx m) {
         motor = new HwMotor(m);
         motor.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        motor.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
+        motor.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.FLOAT);
 
         pidf = new PIDFController(0.9, 0, 0, 1.0);
 
@@ -58,34 +58,15 @@ public class Transfer {
         motor.updateFilter();
         pidf.calculate(motor().getFilteredVelocity());
 
+        if (pidf.getSetPoint() != target) {
+            pidf.setSetPoint(target);
+            pidf.reset();
+        }
+
         switch (mode) {
-            case STOPPED:
-                motor.stop();
-                break;
-
-            case DEENERGISED:
-                motor.deenergise();
-                break;
-
-            case CONTROLLED:
-                pidf.setSetPoint(target);
-                motor.setVelocity(pidf.calculate());
-                break;
-
-            case IDLE:
-                pidf.setSetPoint(IDLE);
-                motor.setVelocity(pidf.calculate());
-                break;
-
-            case ACTIVE:
-                pidf.setSetPoint(ACTIVE);
-                motor.setVelocity(pidf.calculate());
-                break;
-
-            case OUT:
-                pidf.setSetPoint(OUT);
-                motor.setVelocity(pidf.calculate());
-                break;
+            case STOPPED -> motor.stop();
+            case DEENERGISED -> motor.deenergise();
+            default -> motor.setVelocity(pidf.calculate());
         }
     }
 
@@ -94,12 +75,12 @@ public class Transfer {
 
     private void setMode(Mode m) {mode = m;}
 
-    public void stop() {setMode(Mode.STOPPED);}
-    public void deenergise() {setMode(Mode.DEENERGISED);}
+    public void stop() {setMode(Mode.STOPPED); target = 0.0;}
+    public void deenergise() {setMode(Mode.DEENERGISED); target = 0.0001;}
     public void control() {setMode(Mode.CONTROLLED);}
-    public void idle() {setMode(Mode.IDLE);}
-    public void active() {setMode(Mode.ACTIVE);}
-    public void out() {setMode(Mode.OUT);}
+    public void idle() {setMode(Mode.IDLE); target = IDLE;}
+    public void active() {setMode(Mode.ACTIVE); target = ACTIVE;}
+    public void out() {setMode(Mode.OUT); target = OUT;}
 
     public void setIdle(double v) {IDLE = v;}
     public void setActive(double v) {ACTIVE = v;}

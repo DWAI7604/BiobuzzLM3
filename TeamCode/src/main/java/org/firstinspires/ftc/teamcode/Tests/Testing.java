@@ -22,13 +22,13 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class Testing {
     final boolean testDrivetrain   = false;
     final boolean testDepollinator = false;
-    final boolean testIntake       = false;
+    final boolean testIntake       = true;
     final boolean testTransfer     = false;
     final boolean testBlocker      = false;
     final boolean testManualTurret = false;
     final boolean testAutoTurret   = false;
     final boolean testHood         = false;
-    final boolean testFlywheel     = true;
+    final boolean testFlywheel     = false;
     final boolean testLight        = false;
     final boolean testShooter      = false;
 

@@ -61,21 +61,26 @@ public class Light {
         switch (mode) {
             case OFF:
                 light.setPosition(0);
+                break;
 
             case CONTROL:
                 light.setPosition(target);
+                break;
 
             case AUTO:
                 light.setPosition(timer.seconds() < LOOP_TIME / 2
                         ? (timer.seconds() * 2) / LOOP_TIME : (LOOP_TIME - timer.seconds()) / timer.seconds());
                 if (timer.seconds() > LOOP_TIME) timer.reset();
+                break;
 
             case REACTIVE:
                 light.setPosition(shooterReady ? READY : UNREADY);
+                break;
 
             case ENDGAME:
                 if (timer.seconds() % FLASH_TIME * 2 < FLASH_TIME) light.setPosition(ENDGAME);
                 else off();
+                break;
         }
     }
 

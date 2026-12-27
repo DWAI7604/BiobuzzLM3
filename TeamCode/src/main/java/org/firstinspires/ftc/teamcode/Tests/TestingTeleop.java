@@ -14,7 +14,13 @@ public class TestingTeleop extends OpMode {
     }
 
     @Override
+    public void start() {}
+
+    @Override
     public void loop() {
         bot.loop();
     }
+
+    @Override
+    public void stop() {}
 }

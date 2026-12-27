@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Intake;
 
+import static com.pedropathing.ivy.commands.Commands.branch;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.utils.Utils.lerp;
 
@@ -55,14 +56,14 @@ public class Intake {
 
     public Intake(DcMotorEx m) {
         motor = new HwMotor(m);
-        motor.setEncoderMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        motor.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         motor.setDirection(DcMotorSimple.Direction.REVERSE);
-        motor.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
+        motor.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.FLOAT);
 
         timer = new Timer();
         lerpTimer = new Timer();
 
-        pidf = new PIDFController(1, 0.5, 0, 0);
+        pidf = new PIDFController(1.3, 0.5, 0, 1.0);
 
         lerpTo(mode);
 
@@ -97,17 +98,20 @@ public class Intake {
 
     public void update() { //called every loop, facilitates motion profile
         motor.updateFilter();
-        //pidf.calculate(motor().getFilteredVelocity());
+        pidf.calculate(motor().getFilteredVelocity());
 
         switch (mode) {
             case STOPPED:
                 motor.stop();
+                break;
 
             case DEENERGISED:
                 motor.deenergise();
+                break;
 
             case CONTROLLED:
-                motor.setVelocity(target);
+                motor.setVelocity(pidf.calculate());
+                break;
 
             case IN:
                 if (timer.seconds() < startLerp)
@@ -115,6 +119,7 @@ public class Intake {
                 else {
                     motor.setVelocity(pidf.calculate());
                 }
+                break;
 
             case OUT:
                 if (timer.seconds() < startLerp)
@@ -123,6 +128,7 @@ public class Intake {
                     lerpVelocity(OUT, startTarget, endLerp);
                 if (timer.seconds() >= startLerp + OUT_TIME + endLerp)
                     setMode(startMode);
+                break;
         }
     }
 

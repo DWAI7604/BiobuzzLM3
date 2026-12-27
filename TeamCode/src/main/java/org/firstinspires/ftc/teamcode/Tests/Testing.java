@@ -22,13 +22,13 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class Testing {
     final boolean testDrivetrain   = false;
     final boolean testDepollinator = false;
-    final boolean testIntake       = true;
+    final boolean testIntake       = false;
     final boolean testTransfer     = false;
     final boolean testBlocker      = false;
     final boolean testManualTurret = false;
     final boolean testAutoTurret   = false;
     final boolean testHood         = false;
-    final boolean testFlywheel     = false;
+    final boolean testFlywheel     = true;
     final boolean testLight        = false;
     final boolean testShooter      = false;
 
@@ -84,7 +84,9 @@ public class Testing {
 
         if (testTransfer) {
             transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
+            blocker = new Blocker(hardwareMap.get(Servo.class, "blocker"));
 
+            blocker.lower();
             transfer.control();
             transfer.setTarget(0);
         }
@@ -96,6 +98,7 @@ public class Testing {
         }
 
         if (testAutoTurret || testManualTurret) {
+            drivetrain = new Drivetrain(follower, gamepad1, telemetry);
             turret = new Turret(hardwareMap.get(Servo.class, "turret1"),
                     hardwareMap.get(Servo.class, "turret2"));
         }
@@ -166,11 +169,13 @@ public class Testing {
         }
 
         if (testManualTurret) {    //manual turret
+            drivetrain.loop();
             turretManualTest();
             turret.update();
         }
 
         if (testAutoTurret) {      //auto turret
+            drivetrain.loop();
             turretAutoTest();
             turret.update();
         }
@@ -281,9 +286,9 @@ public class Testing {
                 intake.pidf().setP(intake.pidf().getP() - 0.1);
 
             else if (gamepad1.rightBumperWasPressed())
-                intake.pidf().setF(intake.pidf().getF() +  1.0);
+                intake.pidf().setF(intake.pidf().getF() +  0.05);
             else if (gamepad1.rightTriggerWasPressed())
-                intake.pidf().setF(intake.pidf().getF() - 1.0);
+                intake.pidf().setF(intake.pidf().getF() - 0.05);
 
         } else {
             //real test

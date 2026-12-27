@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Mechanisms.Shooter.Flywheel;
 
+import static com.pedropathing.ivy.commands.Commands.branch;
 import static com.pedropathing.ivy.commands.Commands.instant;
 
 import com.pedropathing.ivy.Command;
@@ -23,15 +24,14 @@ public class Flywheel {
         CONTROLLED,
         IDLE,
         ACTIVE,
-        CHARGE
     }
-    Mode mode;
+    Mode mode = Mode.STOPPED;
 
     //idle velocity
     final double IDLE = 1500;
 
-    double target;
-    double lastTarget;
+    double target = 0.0;
+    double lastTarget = 0.0;
 
     //commands
     public Command cmdStop;
@@ -44,7 +44,7 @@ public class Flywheel {
         motor1 = new HwMotor(m1);
         motor2 = new HwMotor(m2);
         motor1.setDirection(DcMotorSimple.Direction.FORWARD);
-        motor2.setDirection(DcMotorSimple.Direction.REVERSE);
+        motor2.setDirection(DcMotorSimple.Direction.FORWARD);
 
         controller = new Controller(motor1, motor2);
 
@@ -53,7 +53,6 @@ public class Flywheel {
         cmdDeenergise = instant(this::deenergise);
         cmdIdle = instant(this::idle);
         cmdActive = instant(this::active);
-        cmdCharge = instant(this::charge);
     }
 
     public void update() {
@@ -64,26 +63,27 @@ public class Flywheel {
                 setTarget(0);
                 motor1.stop();
                 motor2.stop();
+                break;
 
             case DEENERGISED:
                 setTarget(0.0001);
                 motor1.deenergise();
                 motor2.deenergise();
+                break;
 
             case CONTROLLED:
                 setVelocity(controller.output);
+                break;
 
             case IDLE:
                 setTarget(IDLE);
                 setVelocity(controller.output);
+                break;
 
             case ACTIVE:
                 setTarget(Utils.getFlywheelTarget());
                 setVelocity(controller.output);
-
-            case CHARGE:
-                setTarget(2700);
-                setVelocity(controller.output);
+                break;
         }
     }
     private void setVelocity(double v) {
@@ -93,12 +93,13 @@ public class Flywheel {
 
     public void setTarget(double t) {
         target = t;
-        if (Math.abs(t - lastTarget) > 8) { //if new target is different enough
+        if (Math.abs(t - lastTarget) > 8 || t == 0) { //if new target is different enough
             controller.setTarget(t); //then tell the controller to change
             lastTarget = t;
         }
     }
     public double getTarget() {return target;}
+    public double getLastTarget() {return lastTarget;}
     private void setMode(Mode m) {mode = m;}
 
     public void stop() {setMode(Mode.STOPPED);}
@@ -106,7 +107,6 @@ public class Flywheel {
     public void control() {setMode(Mode.CONTROLLED);}
     public void idle() {setMode(Mode.IDLE);}
     public void active() {setMode(Mode.ACTIVE);}
-    public void charge() {setMode(Mode.CHARGE);}
 
     public boolean isReady() {
         return Math.abs(getError()) < 25;

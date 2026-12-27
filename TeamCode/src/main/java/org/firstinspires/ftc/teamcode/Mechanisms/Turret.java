@@ -52,17 +52,10 @@ public class Turret {
 
     public void update() {
         switch (mode) {
-            case CONTROLLED_POSITION:
-                setPosition(target);
-
-            case CONTROLLED_ANGLE:
-                setAngle(target);
-
-            case IDLE:
-                setPosition(0.5);
-
-            case ACTIVE:
-                setAngle(Utils.getHiveAngle());
+            case CONTROLLED_POSITION -> setPosition(target);
+            case CONTROLLED_ANGLE -> setAngle(target);
+            case IDLE -> setPosition(0.5);
+            case ACTIVE -> setAngle(Utils.getHiveAngle());
         }
     }
 

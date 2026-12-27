@@ -44,7 +44,7 @@ public class Transfer {
         motor.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         motor.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        pidf = new PIDFController(1, 0, 0, 0);
+        pidf = new PIDFController(0.9, 0, 0, 1.0);
 
         //commands
         cmdStop = instant(this::stop);
@@ -61,25 +61,31 @@ public class Transfer {
         switch (mode) {
             case STOPPED:
                 motor.stop();
+                break;
 
             case DEENERGISED:
                 motor.deenergise();
+                break;
 
             case CONTROLLED:
                 pidf.setSetPoint(target);
                 motor.setVelocity(pidf.calculate());
+                break;
 
             case IDLE:
                 pidf.setSetPoint(IDLE);
                 motor.setVelocity(pidf.calculate());
+                break;
 
             case ACTIVE:
                 pidf.setSetPoint(ACTIVE);
                 motor.setVelocity(pidf.calculate());
+                break;
 
             case OUT:
                 pidf.setSetPoint(OUT);
                 motor.setVelocity(pidf.calculate());
+                break;
         }
     }
 

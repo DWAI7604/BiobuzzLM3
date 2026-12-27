@@ -31,7 +31,7 @@ public class Intake {
         IN,
         OUT
     }
-    Mode mode;
+    Mode mode = Mode.STOPPED;
     Mode startMode;
 
     boolean LERPING = false;
@@ -55,13 +55,16 @@ public class Intake {
 
     public Intake(DcMotorEx m) {
         motor = new HwMotor(m);
+        motor.setEncoderMode(DcMotor.RunMode.RUN_USING_ENCODER);
         motor.setDirection(DcMotorSimple.Direction.REVERSE);
-        motor.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.FLOAT);
+        motor.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.BRAKE);
 
         timer = new Timer();
         lerpTimer = new Timer();
 
         pidf = new PIDFController(1, 0.5, 0, 0);
+
+        lerpTo(mode);
 
         //commands
         cmdStop = instant(this::stop);
@@ -94,7 +97,7 @@ public class Intake {
 
     public void update() { //called every loop, facilitates motion profile
         motor.updateFilter();
-        pidf.calculate(motor().getFilteredVelocity());
+        //pidf.calculate(motor().getFilteredVelocity());
 
         switch (mode) {
             case STOPPED:
@@ -104,14 +107,12 @@ public class Intake {
                 motor.deenergise();
 
             case CONTROLLED:
-                pidf.setSetPoint(target);
-                motor.setVelocity(pidf.calculate());
+                motor.setVelocity(target);
 
             case IN:
                 if (timer.seconds() < startLerp)
                     lerpVelocity(start, IN, startLerp);
                 else {
-                    pidf.setSetPoint(IN);
                     motor.setVelocity(pidf.calculate());
                 }
 
@@ -136,16 +137,16 @@ public class Intake {
             motor.setVelocity(lerp(start, end, lerpTimer.seconds() / time));
     }
 
-    public void setTarget(double t) {target = t;}
+    public void setTarget(double t) {target = t; pidf.setSetPoint(target);}
     public double getTarget() {return target;}
 
     private void setMode(Mode m) {mode = m;}
 
-    public void stop() {setMode(Mode.STOPPED);}
-    public void deenergise() {setMode(Mode.DEENERGISED);}
+    public void stop() {setMode(Mode.STOPPED); target = getModeVelocity(mode); pidf.setSetPoint(0);}
+    public void deenergise() {setMode(Mode.DEENERGISED); target = getModeVelocity(mode); pidf.setSetPoint(DEENERGISE);}
     public void control() {setMode(Mode.CONTROLLED);}
-    public void in() {lerpTo(Mode.IN);}
-    public void out() {lerpTo(Mode.OUT);}
+    public void in() {lerpTo(Mode.IN); target = getModeVelocity(mode); pidf.setSetPoint(IN);}
+    public void out() {lerpTo(Mode.OUT); target = getModeVelocity(mode); pidf.setSetPoint(OUT);}
 
     public double getFilteredVelocity() {return motor.getFilteredVelocity();}
     public double getError() {return motor.getFilteredVelocity() - target;}

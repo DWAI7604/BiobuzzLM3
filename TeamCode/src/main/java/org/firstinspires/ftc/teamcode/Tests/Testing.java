@@ -22,7 +22,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class Testing {
     final boolean testDrivetrain   = false;
     final boolean testDepollinator = false;
-    final boolean testIntake       = false;
+    final boolean testIntake       = true;
     final boolean testTransfer     = false;
     final boolean testBlocker      = false;
     final boolean testManualTurret = false;
@@ -206,9 +206,7 @@ public class Testing {
         if (gamepad1.startWasPressed())
             bSide = !bSide;
 
-        telemetry.addLine("");
         telemetry.addData("B-Side", bSide);
-        telemetry.addLine("");
     }
 
     //depollinator
@@ -283,9 +281,9 @@ public class Testing {
                 intake.pidf().setP(intake.pidf().getP() - 0.1);
 
             else if (gamepad1.rightBumperWasPressed())
-                intake.pidf().setF(intake.pidf().getF() + 0.1);
+                intake.pidf().setF(intake.pidf().getF() +  1.0);
             else if (gamepad1.rightTriggerWasPressed())
-                intake.pidf().setF(intake.pidf().getF() - 0.1);
+                intake.pidf().setF(intake.pidf().getF() - 1.0);
 
         } else {
             //real test
@@ -315,6 +313,7 @@ public class Testing {
 
         telemetry.addLine("Data:");
         telemetry.addData("Target Velocity", intake.getTarget());
+        telemetry.addData("Motor Target Velocity", intake.motor().getTarget());
         telemetry.addData("Filtered Velocity", intake.getFilteredVelocity());
         telemetry.addData("Measured Velocity", intake.motor().getVelocity());
         telemetry.addData("Error", intake.getError());

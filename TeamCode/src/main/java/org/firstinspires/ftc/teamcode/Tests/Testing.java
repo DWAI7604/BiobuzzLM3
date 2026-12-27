@@ -118,6 +118,12 @@ public class Testing {
 
         if (testLight) {
             light = new Light(hardwareMap.get(Servo.class, "light"));
+            hood = new Hood(hardwareMap.get(Servo.class, "hood"));
+            flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheel1"),
+                    hardwareMap.get(DcMotorEx.class, "flywheel2"));
+
+            flywheel.control();
+            flywheel.setTarget(0);
 
             light.off();
         }
@@ -192,6 +198,7 @@ public class Testing {
         if (testLight) {           //light
             lightTest();
             light.update();
+            flywheel.update();
         }
 
         if (testShooter) {
@@ -257,6 +264,9 @@ public class Testing {
         telemetry.addLine("");
         telemetry.addLine("          Depollinator");
         telemetry.addLine("");
+
+        telemetry.addLine("");
+
         telemetry.addData("Position", depollinator.servo().getPosition());
         telemetry.addData("Direction", depollinator.servo().servo().getDirection());
     }
@@ -634,6 +644,18 @@ public class Testing {
                 light.off();
             else if (gamepad1.yWasPressed())
                 light.auto();
+
+            else if (gamepad1.dpadLeftWasPressed())
+                flywheel.setTarget(0);
+            else if (gamepad1.dpadRightWasPressed())
+                flywheel.setTarget(1000);
+
+            else if (gamepad1.dpadUpWasPressed())
+                hood.setTarget(1);
+            else if (gamepad1.dpadDownWasPressed())
+                hood.setTarget(0);
+
+            light.setReadiness(hood.isReady() && flywheel.isReady());
         } else {
             double rx = gamepad1.right_stick_x;
             double ry = gamepad1.right_stick_y;

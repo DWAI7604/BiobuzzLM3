@@ -275,5 +275,7 @@ public class Robot {
             light.reactive();
         else if (gamepad1.xWasPressed())
             light.endgame();
+
+
     }
 }

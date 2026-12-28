@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Utils;
 
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
 public class Utils {
@@ -16,6 +17,7 @@ public class Utils {
     static double ay = 56;
     static double vx = 0;
     static double vy = 0;
+    static Pose p;
 
     static int hive = 1;
 
@@ -28,10 +30,11 @@ public class Utils {
     }
 
     //Synchronizes the Utils hive calculations with the passed x,y and heading
-    public static void syncPose(double x, double y, double heading){
-        Utils.x = x;
-        Utils.y = y;
-        Utils.heading = heading;
+    public static void syncPose(Pose p){
+        Utils.x = p.x();
+        Utils.y = p.y();
+        Utils.heading = p.heading();
+        Utils.p = p;
     }
 
     public static void syncVel(double vx, double vy){
@@ -46,8 +49,10 @@ public class Utils {
     //Updates the hive distance and angle measurements within Utils
     public static void updateAimpoint() {
         hd = Math.toDegrees(heading);
-        dx = ax - x + (y < 72 ? 0 : 4);
-        dy = y < 72 ? ay - y : -(ay - (141.5 - y));
+        double tax = ax + getZone().getxOff();
+        double tay = ay + getZone().getyOff();
+        dx = tax - x + (y < 72 ? 0 : 4);
+        dy = y < 72 ? tay - y : -(tay - (141.5 - y));
     }
 
     public static void SOTMAimpoint(){
@@ -74,11 +79,11 @@ public class Utils {
         return Math.hypot(dy, dx);
     }
     public static double getFlywheelTarget() {
-        return ((-82.64 * d(4)) + (536.5 * d(3)) + (-1214 * d(2)) + (1395 * d(1)) + 1347);
+        return (getZone().getTps());
     }
 
     public static double getHoodTarget() {
-        return ((-0.001595 * d(4)) + (-0.05679 * d(3)) + (0.3383 * d(2)) + (-0.8969 * d(1)) + 1.451);
+        return (getZone().getAngle());
     }
 
     public static void tuneHivePoint(Gamepad gamepad2){
@@ -98,4 +103,11 @@ public class Utils {
     }
 
     public static double wrap(double a,double b, double c){return Math.max(a,Math.min(b,c));}
+    public static Zone[] zones  = new Zone[] {};
+    public static Zone getZone(){
+        for (Zone z :zones){
+            if (z.inZone(p)){return z;}
+        }
+        return null;
+    }
 }

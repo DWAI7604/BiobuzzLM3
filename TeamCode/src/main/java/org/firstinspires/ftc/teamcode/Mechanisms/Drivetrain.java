@@ -53,7 +53,7 @@ public class Drivetrain{
         x = follower.pose().x();
         y = follower.pose().y();
         heading = follower.pose().heading();
-        Utils.syncPose(x,y,heading);
+        Utils.syncPose(follower.pose());
         Utils.syncVel(vx,vy);
     }
 

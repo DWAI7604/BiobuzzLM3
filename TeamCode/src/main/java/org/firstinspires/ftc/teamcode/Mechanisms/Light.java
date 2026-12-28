@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.Utils.Hardware.HwServo;
 
 public class Light {
     HwServo light;
-    public HwServo light() {return light;}
+    public HwServo servo() {return light;}
 
     Timer timer;
 

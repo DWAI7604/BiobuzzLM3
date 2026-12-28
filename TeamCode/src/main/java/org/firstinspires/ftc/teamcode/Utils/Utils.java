@@ -18,6 +18,7 @@ public class Utils {
     static double vx = 0;
     static double vy = 0;
     static Pose p;
+    public static Zone currZone;
 
     static int hive = 1;
 
@@ -48,6 +49,7 @@ public class Utils {
 
     //Updates the hive distance and angle measurements within Utils
     public static void updateAimpoint() {
+        currZone = getZone() != null ? getZone() : currZone;
         hd = Math.toDegrees(heading);
         double tax = ax + getZone().getxOff();
         double tay = ay + getZone().getyOff();
@@ -75,15 +77,15 @@ public class Utils {
         return (angle);
     }
     //Returns the absolute distance from the bot to hive, as the hypotenuse of a triangle with legs dx and dy
-    public static double getHiveDistance() { //returns distance in metres
+    public static double getHiveDistance() { //returns distance in inches
         return Math.hypot(dy, dx);
     }
     public static double getFlywheelTarget() {
-        return (getZone().getTps());
+        return (currZone.getTps());
     }
 
     public static double getHoodTarget() {
-        return (getZone().getAngle());
+        return (currZone.getAngle());
     }
 
     public static void tuneHivePoint(Gamepad gamepad2){

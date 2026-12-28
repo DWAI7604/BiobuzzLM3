@@ -38,7 +38,7 @@ public class Flywheel {
     public Command cmdDeenergise;
     public Command cmdIdle;
     public Command cmdActive;
-    public Command cmdCharge;
+    //public Command cmdCharge;
 
     public Flywheel(DcMotorEx m1, DcMotorEx m2) {
         motor1 = new HwMotor(m1);

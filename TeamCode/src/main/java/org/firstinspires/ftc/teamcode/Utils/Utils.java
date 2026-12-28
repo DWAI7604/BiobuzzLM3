@@ -5,8 +5,8 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 
 public class Utils {
     //Drivetrain -> Shooter variables
-    private static double x;
-    private static double y;
+    public static double x;
+    public static double y;
     private static double heading;
     private final static double shooterOffset = 0; //inches
     static double hd;

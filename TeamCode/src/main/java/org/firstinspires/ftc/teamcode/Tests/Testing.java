@@ -118,7 +118,6 @@ public class Testing {
 
         if (testLight) {
             light = new Light(hardwareMap.get(Servo.class, "light"));
-            hood = new Hood(hardwareMap.get(Servo.class, "hood"));
             flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheel1"),
                     hardwareMap.get(DcMotorEx.class, "flywheel2"));
 
@@ -657,7 +656,7 @@ public class Testing {
             else if (gamepad1.dpadDownWasPressed())
                 hood.setTarget(0);
 
-            light.setReadiness(hood.isReady() && flywheel.isReady());
+            light.setReadiness(flywheel.isReady());
         } else {
             double rx = gamepad1.right_stick_x;
             double ry = gamepad1.right_stick_y;
@@ -724,5 +723,7 @@ public class Testing {
         telemetry.addData("Target Velocity", flywheel.getTarget());
         telemetry.addData("Hood Position", hood.servo().getPosition());
         telemetry.addData("Distance", Utils.getHiveDistance());
+        telemetry.addData("X Position", Utils.x);
+        telemetry.addData("Y Position", Utils.y);
     }
 }

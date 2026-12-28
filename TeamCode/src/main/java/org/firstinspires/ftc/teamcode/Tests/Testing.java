@@ -22,13 +22,13 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class Testing {
     final boolean testDrivetrain   = false;
     final boolean testDepollinator = false;
-    final boolean testIntake       = true;
+    final boolean testIntake       = false;
     final boolean testTransfer     = false;
     final boolean testBlocker      = false;
     final boolean testManualTurret = false;
     final boolean testAutoTurret   = false;
     final boolean testHood         = false;
-    final boolean testFlywheel     = false;
+    final boolean testFlywheel     = true;
     final boolean testLight        = false;
     final boolean testShooter      = false;
 
@@ -624,8 +624,10 @@ public class Testing {
         telemetry.addLine("");
         telemetry.addData("Target Velocity", flywheel.getTarget());
         telemetry.addData("Filtered Velocity", flywheel.controller().getFilteredVelocity());
-        telemetry.addData("Measured Velocity", flywheel.motors()[0].getVelocity());
+        telemetry.addData("Measured Velocity (1)", flywheel.motors()[0].getVelocity());
+        telemetry.addData("Measured Velocity (2)", flywheel.motors()[1].getVelocity());
         telemetry.addData("Error", flywheel.getError());
+        telemetry.addData("PIDF Output", flywheel.getOutput());
         telemetry.addData("kP", flywheel.controller().getP());
         telemetry.addData("kI", flywheel.controller().getI());
         telemetry.addData("kD", flywheel.controller().getD());

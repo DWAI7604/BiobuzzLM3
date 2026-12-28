@@ -44,7 +44,7 @@ public class Flywheel {
         motor1 = new HwMotor(m1);
         motor2 = new HwMotor(m2);
         motor1.setDirection(DcMotorSimple.Direction.FORWARD);
-        motor2.setDirection(DcMotorSimple.Direction.FORWARD);
+        motor2.setDirection(DcMotorSimple.Direction.REVERSE);
 
         controller = new Controller(motor1, motor2);
 
@@ -112,4 +112,5 @@ public class Flywheel {
         return Math.abs(getError()) < 25;
     }
     public double getError() {return controller.getFilteredVelocity() - target;}
+    public double getOutput() {return controller.output;}
 }

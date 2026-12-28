@@ -19,13 +19,13 @@ public class Controller {
     final double DATA_COVARIANCE = 2;
 
     //pidf vars
-    double kP = 1;
-    double kI = 0;
-    double kD = 0;
-    double kF = 0;
+    double kP = 1.9;
+    double kI = 2.2;
+    double kD = 0.2;
+    double kF = 1.0;
 
     //bangbang
-    final double BANGBANG_THRESHOLD = 85;
+    final double BANGBANG_THRESHOLD = 200;
 
     double target;
     double filteredVelocity;
@@ -85,12 +85,15 @@ public class Controller {
         //pidf/bangbang
         pidf.calculate(filteredVelocity);
 
-        if (Math.abs(target - filteredVelocity) > BANGBANG_THRESHOLD)
-            output = Math.signum(target - filteredVelocity);
+        /*if (Math.abs(target - filteredVelocity) > BANGBANG_THRESHOLD)
+            output = Math.signum(target - filteredVelocity) < 0 ? 0.0 : 2500.0;
         else
-            output = pidf.calculate();
+            output = pidf.calculate();*/
+        output = pidf.calculate();
     }
 
     private double getVelocity() {return (motor1.getVelocity() + motor2.getVelocity()) / 2.0;}
     public double getFilteredVelocity() {return filteredVelocity;}
+
+    public double[] getMotorsVelocity() {return new double[] {motor1.getVelocity(), motor2.getVelocity()};}
 }

@@ -24,6 +24,7 @@ public class Flywheel {
         CONTROLLED,
         IDLE,
         ACTIVE,
+        CHARGE
     }
     Mode mode = Mode.STOPPED;
 
@@ -38,13 +39,13 @@ public class Flywheel {
     public Command cmdDeenergise;
     public Command cmdIdle;
     public Command cmdActive;
-    //public Command cmdCharge;
+    public Command cmdCharge;
 
     public Flywheel(DcMotorEx m1, DcMotorEx m2) {
         motor1 = new HwMotor(m1);
         motor2 = new HwMotor(m2);
-        motor1.setDirection(DcMotorSimple.Direction.FORWARD);
-        motor2.setDirection(DcMotorSimple.Direction.REVERSE);
+        motor1.setDirection(DcMotorSimple.Direction.REVERSE);
+        motor2.setDirection(DcMotorSimple.Direction.FORWARD);
 
         controller = new Controller(motor1, motor2);
 
@@ -53,6 +54,7 @@ public class Flywheel {
         cmdDeenergise = instant(this::deenergise);
         cmdIdle = instant(this::idle);
         cmdActive = instant(this::active);
+        cmdCharge = instant(this::charge);
     }
 
     public void update() {
@@ -84,6 +86,11 @@ public class Flywheel {
                 setTarget(Utils.getFlywheelTarget());
                 setVelocity(controller.output);
                 break;
+
+            case CHARGE:
+                setTarget(2540);
+                setVelocity(2540);
+                break;
         }
     }
     private void setVelocity(double v) {
@@ -107,6 +114,7 @@ public class Flywheel {
     public void control() {setMode(Mode.CONTROLLED);}
     public void idle() {setMode(Mode.IDLE);}
     public void active() {setMode(Mode.ACTIVE);}
+    public void charge() {setMode(Mode.CHARGE);}
 
     public boolean isReady() {
         return Math.abs(getError()) < 25;

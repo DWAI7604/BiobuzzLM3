@@ -12,8 +12,8 @@ public class Blocker {
     public HwServo servo() {return servo;}
 
     //servo range
-    final double MIN_RANGE = 0.65;
-    final double MAX_RANGE = 0.73;
+    final double MIN_RANGE = 0.24;
+    final double MAX_RANGE = 0.54;
     double min = MIN_RANGE;
     double max = MAX_RANGE;
 
@@ -28,8 +28,8 @@ public class Blocker {
 
     public void control(double t) {servo.setPosition(t);}
     public void increment(int i) {servo.increment(i);}
-    public void lower() {servo.setPosition(0);}
-    public void raise() {servo.setPosition(1);}
+    public void lower() {servo.setPosition(1);}
+    public void raise() {servo.setPosition(0);}
 
     public void setMin(double m) {
         min = m;

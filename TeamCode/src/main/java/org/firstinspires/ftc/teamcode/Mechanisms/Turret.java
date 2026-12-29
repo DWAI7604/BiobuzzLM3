@@ -63,9 +63,8 @@ public class Turret {
         servo1.setPosition(p);
         servo2.setPosition(p);
     }
-    public void incriment(int i) {
-        servo1.increment(i);
-        servo2.increment(i);
+    public void increment(int i) {
+        setTarget(target + (0.01 * (double) i));
     }
     public void setTarget(double t) {target = t;}
 

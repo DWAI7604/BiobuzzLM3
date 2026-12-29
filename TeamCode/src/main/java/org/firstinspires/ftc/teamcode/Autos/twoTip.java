@@ -13,6 +13,7 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.deadline;
 import static com.pedropathing.ivy.groups.Groups.parallel;
+import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -81,69 +82,75 @@ public class twoTip extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                //first volley
-                bot.cmdShoot,
+                race(
+                    sequential(
+                        //first volley
+                        bot.cmdShoot,
 
-                //garden
-                deadline(
+                        //garden
+                        race(
+                                waitMs(2000),
+                                follow(f, gardenApproach1())
+                        ),
                         waitMs(500),
-                        follow(f, gardenApproach1())
-                ),
-                follow(f, gardenRetreat()),
-                deadline(
-                        waitMs(500),
-                        follow(f, gardenApproach2())
-                ),
+                        follow(f, gardenRetreat()),
+                        race(
+                                waitMs(2000),
+                                follow(f, gardenApproach2())
+                        ),
 
-                //push
-                deadline(
-                        waitMs(4000),
-                        follow(f, push())
-                ),
-                bot.intake.cmdDeenergise,
+                        //push
+                        race(
+                                waitMs(4000),
+                                follow(f, push())
+                        ),
+                        bot.intake.cmdDeenergise,
 
-                //second volley
-                follow(f, hive1()),
-                parallel(
-                        bot.depollinator.cmdLower,
-                        bot.cmdShoot
-                ),
-
-                //third volley
-                follow(f, flower1Approach1()),
-                follow(f, flower1Retreat()),
-                follow(f, flower1Approach2()),
-                bot.cmdShoot,
-
-                //fourth volley
-                parallel(
-                        sequential(
-                                waitMs(600),
-                                bot.depollinator.cmdRaise,
-                                bot.intake.cmdDeenergise,
-                                waitMs(1500),
+                        //second volley
+                        follow(f, hive1()),
+                        parallel(
                                 bot.depollinator.cmdLower,
-                                bot.intake.cmdIn
+                                bot.cmdShoot
                         ),
-                        follow(f, flower2Approach1())
-                ),
-                follow(f, flower2Retreat()),
-                follow(f, flower2Approach2()),
-                parallel(
-                        sequential(
-                                waitMs(600),
-                                bot.depollinator.cmdRaise
-                        ),
-                        follow(f, hive2())
-                ),
-                bot.cmdShoot,
-                bot.intake.cmdStop,
 
-                //park
-                follow(f, park())
+                        //third volley
+                        follow(f, flower1Approach1()),
+                        follow(f, flower1Retreat()),
+                        follow(f, flower1Approach2()),
+                        bot.cmdShoot,
+
+                        //fourth volley
+                        parallel(
+                                sequential(
+                                        waitMs(600),
+                                        bot.depollinator.cmdRaise,
+                                        bot.intake.cmdDeenergise,
+                                        waitMs(1500),
+                                        bot.depollinator.cmdLower,
+                                        bot.intake.cmdIn
+                                ),
+                                follow(f, flower2Approach1())
+                        ),
+                        follow(f, flower2Retreat()),
+                        follow(f, flower2Approach2()),
+                        parallel(
+                                sequential(
+                                        waitMs(600),
+                                        bot.depollinator.cmdRaise
+                                ),
+                                follow(f, hive2())
+                        ),
+                        bot.cmdShoot,
+                        bot.intake.cmdStop
+
+                        //park
+
+                        ),
+                    waitMs(27000)),
+                    bot.flywheel.cmdCharge,
+                    follow(f, park())
         );
     }
-
     @Override
     public void runOpMode() {
         bot = new Robot(hardwareMap,gamepad1,gamepad2,telemetry);

@@ -10,7 +10,7 @@ repositories {
 
 dependencies {
     implementation 'com.pedropathing.ivy:pedro:1.1.1'
-    implementation 'com.pedropathing:core:3.0.0-20260828.185437-17'
+    implementation 'com.pedropathing:core:3.0.2'//0-20260828.185437-17'
 }
 
 dependencies {

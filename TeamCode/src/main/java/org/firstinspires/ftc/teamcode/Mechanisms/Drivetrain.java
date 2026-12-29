@@ -31,13 +31,13 @@ public class Drivetrain{
         double lx = gamepad1.left_stick_x;
         double ly = gamepad1.left_stick_y;
         double rx = gamepad1.right_stick_x;
-        DrivePowers powers = ManualDrive.fieldCentric(
+
+        ManualDrive.driveOrHold(
+                follower,
                 -ly,
                 -lx,
-                -rx,
-                heading
+                -rx
         );
-        ManualDrive.driveOrHold(follower, powers);
     }
 
     //Position & Heading tracking

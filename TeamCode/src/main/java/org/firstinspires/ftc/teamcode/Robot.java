@@ -24,7 +24,6 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Drivetrain;
 import org.firstinspires.ftc.teamcode.Utils.OpModeStorage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-//TODO incorporate light response with flywheel/hood readiness
 public class Robot {
     //miscellaneous
     public Follower follower;

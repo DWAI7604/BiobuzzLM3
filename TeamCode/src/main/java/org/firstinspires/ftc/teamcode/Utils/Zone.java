@@ -3,14 +3,14 @@ package org.firstinspires.ftc.teamcode.Utils;
 import com.pedropathing.math.Pose;
 
 public class Zone {
-    private final double x1;
-    private final double y1;
-    private final double x2;
-    private final double y2;
-    private final double tps;
-    private final double angle;
-    private final double xAim;
-    private final double yAim;
+    private double x1 = 0;
+    private double y1 = 0;
+    private double x2 = 0;
+    private double y2 = 0;
+    private double tps = 0;
+    private double angle = 0;
+    private double xAim = 0;
+    private double yAim = 0;
     //coordinates 1 should always be less than 2
     public Zone(double x1, double y1, double x2, double y2,
                 double tps, double angle, double xAim, double yAim){
@@ -29,8 +29,20 @@ public class Zone {
                 ((p.x() < x2) && (p.y() < y2));
     }
 
+    public Zone mirror(){return new Zone(
+            141.5 - getCoords()[0],
+            141.5 - getCoords()[1],
+            141.5 - getCoords()[2],
+            141.5 - getCoords()[3],
+            getTps(),
+            getAngle(),
+            getxOff(),
+            getyOff()
+    );}
+
+    public double[] getCoords() {return new double[] {x1,y1,x2,y2};}
     public double getTps(){return tps;}
     public double getAngle(){return angle;}
     public double getxOff(){return xAim;}
-    public double getyOff(){return  yAim;}
+    public double getyOff(){return yAim;}
 }

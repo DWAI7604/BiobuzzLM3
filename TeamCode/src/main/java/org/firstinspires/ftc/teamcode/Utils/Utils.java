@@ -108,9 +108,13 @@ public class Utils {
     //TODO Add zones :sob:
     public static Zone[] zones  = new Zone[] {};
     public static Zone getZone(){
-        for (Zone z :zones){
-            if (z.inZone(p)){return z;}
+        for (Zone z : zones) {
+            //If the current hive is alliance then check normal Zone else check Base zone
+            if (hive == 0 ? z.inZone(p) : z.mirror().inZone(p)) {
+                return hive == 0 ? z : z.mirror();
+            }
         }
         return null;
+
     }
 }

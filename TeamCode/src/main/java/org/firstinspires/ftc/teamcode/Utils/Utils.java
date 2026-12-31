@@ -18,7 +18,7 @@ public class Utils {
     static double vx = 0;
     static double vy = 0;
     static Pose p;
-    public static Zone currZone;
+    ;
 
     static int hive = 1;
 
@@ -51,8 +51,8 @@ public class Utils {
     public static void updateAimpoint() {
         currZone = getZone() != null ? getZone() : currZone;
         hd = Math.toDegrees(heading);
-        double tax = ax + getZone().getxOff();
-        double tay = ay + getZone().getyOff();
+        double tax = ax + currZone.getxOff();
+        double tay = ay + currZone.getyOff();
         dx = tax - x + (y < 72 ? 0 : 4);
         dy = y < 72 ? tay - y : -(tay - (141.5 - y));
     }
@@ -106,7 +106,24 @@ public class Utils {
 
     public static double wrap(double a,double b, double c){return Math.max(a,Math.min(b,c));}
     //TODO Add zones :sob:
-    public static Zone[] zones  = new Zone[] {};
+    public static Zone[] zones  = new Zone[] {
+            new Zone(0,0,24,24,2300,0.5,0,0),
+            new Zone(24,0,48,24,2000,0.5,0,0),
+            new Zone(48,0,72,24,2000,0.5,0,0),
+            new Zone(72,0,96,24,2000,0.5,0,0),
+            new Zone(96,0,120,24,2000,0.5,0,0),
+            new Zone(120,0,144,24,2000,0.5,0,0),
+            new Zone(0,24,24,48,2000,0.5,0,0),
+            new Zone(24,24,48,48,2000,0.5,0,0),
+            new Zone(48,24,72,48,2000,0.5,0,0),
+            new Zone(72,24,96,48,2000,0.5,0,0),
+            new Zone(96,24,120,48,2000,0.5,0,0),
+            new Zone(120,24,144,48,2000,0.5,0,0),
+            new Zone(0,48,24,72,2300,0.5,0,0),
+            new Zone(24,48,48,72,2000,0.5,0,0)
+
+    };
+    public static Zone currZone = zones[0];
     public static Zone getZone(){
         for (Zone z : zones) {
             //If the current hive is alliance then check normal Zone else check Base zone

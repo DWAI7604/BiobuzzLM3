@@ -19,18 +19,19 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Turret;
 import org.firstinspires.ftc.teamcode.Utils.Utils;
 
 public class Testing {
-    final boolean testDrivetrain   = false;
-    final boolean testDepollinator = false;
-    final boolean testIntake       = false;
-    final boolean testTransfer     = false;
-    final boolean testBlocker      = false;
-    final boolean testManualTurret = true;
-    final boolean testAutoTurret   = false;
-    final boolean testHood         = false;
-    final boolean testFlywheel     = false;
-    final boolean testLight        = false;
-    final boolean testShooterStatic = false;
+    final boolean testDrivetrain     = false;
+    final boolean testDepollinator   = false;
+    final boolean testIntake         = false;
+    final boolean testTransfer       = false;
+    final boolean testBlocker        = false;
+    final boolean testManualTurret   = true;
+    final boolean testAutoTurret     = false;
+    final boolean testHood           = false;
+    final boolean testFlywheel       = false;
+    final boolean testLight          = false;
+    final boolean testShooterStatic  = false;
     final boolean testShooterDriving = false;
+    final boolean tuneZone           = false;
 
     //miscellaneous
     HardwareMap hardwareMap;
@@ -144,7 +145,7 @@ public class Testing {
             flywheel.setTarget(0);
         }
 
-        if (testShooterDriving) {
+        if (testShooterDriving || tuneZone) {
             drivetrain = new Drivetrain(follower, gamepad1, telemetry);
             intake = new Intake(hardwareMap.get(DcMotorEx.class, "intake"));
             transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
@@ -167,6 +168,7 @@ public class Testing {
 
     public void loop() {
         bSideControl();
+
 
         if (testDrivetrain)        //drivetrain
             drivetrain.loop();
@@ -193,6 +195,10 @@ public class Testing {
         if (testManualTurret) {    //manual turret
             turretManualTest();
             turret.update();
+        }
+
+        if (tuneZone){
+            tuneZone();
         }
 
         if (testAutoTurret) {      //auto turret
@@ -588,6 +594,71 @@ public class Testing {
         telemetry.addLine("");
         telemetry.addData("Position", hood.servo().getPosition());
         telemetry.addData("Direction", hood.servo().servo().getDirection());
+    }
+
+    //zone
+
+    public void tuneZone() {
+        flywheel.setTarget(Utils.getFlywheelTarget());
+        flywheel.update();
+        hood.setTarget(Utils.getHoodTarget());
+
+        if (gamepad1.dpadDownWasPressed()){
+            Utils.currZone.incyAim(-0.25);
+        }
+        else if (gamepad1.dpadUpWasPressed()){
+            Utils.currZone.incyAim(0.25);
+        }
+        else if (gamepad1.dpadLeftWasPressed()){
+            Utils.currZone.incxAim(-0.25);
+        }
+        else if (gamepad1.dpadRightWasPressed()){
+            Utils.currZone.incxAim(0.25);
+        }
+        telemetry.addData("x Aimpoint Offset: ", Utils.currZone.getxAim());
+        telemetry.addData("y Aimpoint Offset: ", Utils.currZone.getyAim());
+
+        if (gamepad1.aWasPressed()){
+            flywheel.setTarget(flywheel.getTarget() - 10);
+        }
+        else if (gamepad1.yWasPressed()){
+            flywheel.setTarget(flywheel.getTarget() + 10);
+        }
+
+        if (gamepad1.xWasPressed()){
+            hood.setTarget(hood.getTarget() - 0.01);
+        }
+        else if (gamepad1.bWasPressed()){
+            hood.setTarget(hood.getTarget() + 0.01);
+        }
+
+        if (gamepad1.right_trigger_pressed) { //shooting
+            intake.in();
+            transfer.active();
+            blocker.raise();
+        } else if (gamepad1.left_trigger_pressed) { //stopping
+            intake.deenergise();
+            transfer.deenergise();
+            flywheel.deenergise();
+        } else {
+            transfer.idle();
+            blocker.lower();
+        }
+
+        telemetry.addLine("");
+        telemetry.addLine("          Flywheel");
+        telemetry.addLine("");
+        telemetry.addData("Target Velocity", flywheel.getTarget());
+        telemetry.addData("Filtered Velocity", flywheel.controller().getFilteredVelocity());
+        telemetry.addData("Measured Velocity (1)", flywheel.motors()[0].getVelocity());
+        telemetry.addData("Measured Velocity (2)", flywheel.motors()[1].getVelocity());
+        telemetry.addData("Error", flywheel.getError());
+        telemetry.addData("PIDF Output", flywheel.getOutput());
+
+        telemetry.addLine("");
+        telemetry.addLine("          Hood");
+        telemetry.addLine("");
+        telemetry.addData("Position", hood.servo().getPosition());
     }
 
     //flywheel

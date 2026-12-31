@@ -36,13 +36,20 @@ public class Zone {
             141.5 - getCoords()[3],
             getTps(),
             getAngle(),
-            getxOff(),
-            getyOff()
+            getxAim(),
+            getyAim()
     );}
 
     public double[] getCoords() {return new double[] {x1,y1,x2,y2};}
     public double getTps(){return tps;}
+    public void setTps(double t)  {tps = t;}
     public double getAngle(){return angle;}
-    public double getxOff(){return xAim;}
-    public double getyOff(){return yAim;}
+    public void setAngle(double a) {angle = a;}
+    public double getxAim(){return xAim;}
+    public void setxAim(double xAim) {this.xAim = xAim;}
+    public void incxAim(double xim) {xAim+=xim;}
+    public double getyAim(){return yAim;}
+    public void setyAim(double yAim) {this.yAim = yAim;}
+    public void incyAim(double yim) {yAim+=yim;}
+
 }

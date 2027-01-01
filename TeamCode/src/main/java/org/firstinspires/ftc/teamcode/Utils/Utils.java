@@ -101,7 +101,7 @@ public class Utils {
     public static Zone getZone(){
         for (Zone z : zones) {
             //If the current hive is alliance then check normal Zone else check Base zone
-            if (hive == 0 ? z.inZone(p) : z.mirror().inZone(p)) {
+            if (z.inZone(p)||z.mirror().inZone(p)) {
                 return z;
             }
         }

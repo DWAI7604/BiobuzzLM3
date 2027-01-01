@@ -25,9 +25,9 @@ public class Testing {
     final boolean testIntake         = false;
     final boolean testTransfer       = false;
     final boolean testBlocker        = false;
-    final boolean testManualTurret   = false;
+    final boolean testManualTurret   = true;
     final boolean testAutoTurret     = false;
-    final boolean testHood           = true;
+    final boolean testHood           = false;
     final boolean testFlywheel       = false;
     final boolean testLight          = false;
     final boolean testShooterStatic  = false;

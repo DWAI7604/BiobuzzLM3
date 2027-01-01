@@ -13,8 +13,8 @@ public class Hood {
     public HwServo servo() {return servo;}
 
     //servo ranges
-    final double MIN_RANGE = 0.19;
-    final double MAX_RANGE = 0.68;
+    final double MIN_RANGE = 0.64;
+    final double MAX_RANGE = 1.0;
     double min = MIN_RANGE;
     double max = MAX_RANGE;
 

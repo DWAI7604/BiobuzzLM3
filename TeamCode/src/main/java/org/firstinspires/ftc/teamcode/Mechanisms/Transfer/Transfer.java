@@ -5,6 +5,7 @@ import static com.pedropathing.ivy.commands.Commands.instant;
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.seattlesolvers.solverslib.controller.PIDFController;
 
 import org.firstinspires.ftc.teamcode.Utils.Hardware.HwMotor;
@@ -43,7 +44,7 @@ public class Transfer {
         motor = new HwMotor(m);
         motor.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         motor.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.FLOAT);
-
+        motor.setDirection(DcMotorSimple.Direction.REVERSE);
         pidf = new PIDFController(0.9, 0, 0, 1.0);
 
         //commands

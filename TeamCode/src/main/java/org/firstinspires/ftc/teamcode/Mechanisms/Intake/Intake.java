@@ -30,8 +30,8 @@ public class Intake {
     Mode mode = Mode.STOPPED;
     double target;
 
-    final double IN = 2500;
-    final double OUT = -2500;
+    final double IN = -2500;
+    final double OUT = 2500;
 
     //commands
     public Command cmdStop;

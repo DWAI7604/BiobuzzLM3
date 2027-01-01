@@ -17,6 +17,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Transfer.Blocker;
 import org.firstinspires.ftc.teamcode.Mechanisms.Transfer.Transfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.Turret;
 import org.firstinspires.ftc.teamcode.Utils.Utils;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class Testing {
     final boolean testDrivetrain     = false;
@@ -24,9 +25,9 @@ public class Testing {
     final boolean testIntake         = false;
     final boolean testTransfer       = false;
     final boolean testBlocker        = false;
-    final boolean testManualTurret   = true;
+    final boolean testManualTurret   = false;
     final boolean testAutoTurret     = false;
-    final boolean testHood           = false;
+    final boolean testHood           = true;
     final boolean testFlywheel       = false;
     final boolean testLight          = false;
     final boolean testShooterStatic  = false;
@@ -61,7 +62,7 @@ public class Testing {
         gamepad1 = gp1;
         gamepad2 = gp2;
         telemetry = tlm;
-        //follower = Constants.create(hamp);
+        follower = Constants.create(hamp);
 
 
         //mechanisms
@@ -147,22 +148,23 @@ public class Testing {
 
         if (testShooterDriving || tuneZone) {
             drivetrain = new Drivetrain(follower, gamepad1, telemetry);
+            follower.setPose(drivetrain.odometryResetPose);
             intake = new Intake(hardwareMap.get(DcMotorEx.class, "intake"));
             transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
             blocker = new Blocker(hardwareMap.get(Servo.class, "blocker"));
-            turret = new Turret(hardwareMap.get(Servo.class, "turret1"),
-                    hardwareMap.get(Servo.class, "turret2"));
             hood = new Hood(hardwareMap.get(Servo.class, "hood"));
             flywheel = new Flywheel(hardwareMap.get(DcMotorEx.class, "flywheel1"),
                     hardwareMap.get(DcMotorEx.class, "flywheel2"));
+            depollinator = new Depollinator(hardwareMap.get(Servo.class,"depollinator"));
 
             intake.deenergise();
             transfer.deenergise();
-            turret.idle();
             blocker.lower();
             hood.idle();
             flywheel.control();
             flywheel.setTarget(0);
+            depollinator.raise();
+
         }
     }
 
@@ -170,8 +172,10 @@ public class Testing {
         bSideControl();
 
 
-        if (testDrivetrain)        //drivetrain
+        if (testDrivetrain) {       //drivetrain
             drivetrain.loop();
+            follower.update();
+        }
 
         if (testDepollinator) {    //depollinator
             depollinatorTest();
@@ -602,8 +606,9 @@ public class Testing {
         flywheel.setTarget(Utils.getFlywheelTarget());
         flywheel.update();
         hood.setTarget(Utils.getHoodTarget());
-
-        if (gamepad1.dpadDownWasPressed()){
+        depollinator.update();
+        Utils.updateAimpoint();
+       if (gamepad1.dpadDownWasPressed()){
             Utils.currZone.incyAim(-0.25);
         }
         else if (gamepad1.dpadUpWasPressed()){
@@ -619,31 +624,32 @@ public class Testing {
         telemetry.addData("y Aimpoint Offset: ", Utils.currZone.getyAim());
 
         if (gamepad1.aWasPressed()){
-            flywheel.setTarget(flywheel.getTarget() - 10);
+            Utils.currZone.setTps(Utils.getFlywheelTarget() - 10);
         }
         else if (gamepad1.yWasPressed()){
-            flywheel.setTarget(flywheel.getTarget() + 10);
+            Utils.currZone.setTps(Utils.getFlywheelTarget() + 10);
         }
 
         if (gamepad1.xWasPressed()){
-            hood.setTarget(hood.getTarget() - 0.01);
+            Utils.currZone.setAngle(Utils.getHoodTarget() + -0.01);
         }
         else if (gamepad1.bWasPressed()){
-            hood.setTarget(hood.getTarget() + 0.01);
+            Utils.currZone.setAngle(Utils.getHoodTarget() + +0.01);
         }
 
         if (gamepad1.right_trigger_pressed) { //shooting
-            intake.in();
             transfer.active();
             blocker.raise();
+            flywheel.active();
         } else if (gamepad1.left_trigger_pressed) { //stopping
-            intake.deenergise();
-            transfer.deenergise();
-            flywheel.deenergise();
+            flywheel.active();
         } else {
             transfer.idle();
             blocker.lower();
+            intake.in();
         }
+        intake.update();
+        transfer.update();
 
         telemetry.addLine("");
         telemetry.addLine("          Flywheel");
@@ -659,6 +665,12 @@ public class Testing {
         telemetry.addLine("          Hood");
         telemetry.addLine("");
         telemetry.addData("Position", hood.servo().getPosition());
+        telemetry.addLine("");
+        telemetry.addLine("          Zone");
+        telemetry.addLine("");
+        telemetry.addData("x Offset", Utils.currZone.getxAim());
+        telemetry.addData("y Offset", Utils.currZone.getyAim());
+
     }
 
     //flywheel

@@ -97,7 +97,7 @@ public class Utils {
             new Zone(24,48,48,72,2000,0.5,0,0)
 
     };
-    public static Zone currZone = zones[0];
+    public static Zone currZone = zones[1];
     public static Zone getZone(){
         for (Zone z : zones) {
             //If the current hive is alliance then check normal Zone else check Base zone

@@ -44,8 +44,8 @@ public class Flywheel {
     public Flywheel(DcMotorEx m1, DcMotorEx m2) {
         motor1 = new HwMotor(m1);
         motor2 = new HwMotor(m2);
-        motor1.setDirection(DcMotorSimple.Direction.REVERSE);
-        motor2.setDirection(DcMotorSimple.Direction.FORWARD);
+        motor1.setDirection(DcMotorSimple.Direction.FORWARD);
+        motor2.setDirection(DcMotorSimple.Direction.REVERSE);
 
         controller = new Controller(motor1, motor2);
 

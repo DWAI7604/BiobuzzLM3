@@ -25,13 +25,13 @@ public class Testing {
     final boolean testIntake         = false;
     final boolean testTransfer       = false;
     final boolean testBlocker        = false;
-    final boolean testManualTurret   = true;
+    final boolean testManualTurret   = false;
     final boolean testAutoTurret     = false;
     final boolean testHood           = false;
     final boolean testFlywheel       = false;
     final boolean testLight          = false;
     final boolean testShooterStatic  = false;
-    final boolean testShooterDriving = false;
+    final boolean testShooterDriving = true;
     final boolean tuneZone           = false;
 
     //miscellaneous
@@ -149,6 +149,8 @@ public class Testing {
         if (testShooterDriving || tuneZone) {
             drivetrain = new Drivetrain(follower, gamepad1, telemetry);
             follower.setPose(drivetrain.odometryResetPose);
+            turret = new Turret(hardwareMap.get(Servo.class, "turret1"),
+                    hardwareMap.get(Servo.class, "turret2"));
             intake = new Intake(hardwareMap.get(DcMotorEx.class, "intake"));
             transfer = new Transfer(hardwareMap.get(DcMotorEx.class, "transfer"));
             blocker = new Blocker(hardwareMap.get(Servo.class, "blocker"));
@@ -240,7 +242,7 @@ public class Testing {
             flywheel.update();
         }
 
-        //follower.update();
+        follower.update();
         telemetry.update();
     }
 
@@ -835,12 +837,16 @@ public class Testing {
             flywheel.setTarget(flywheel.getTarget() + 10);
         else if (gamepad1.dpadDownWasPressed())
             flywheel.setTarget(flywheel.getTarget() - 10);
+        else if (gamepad1.aWasPressed())
+            flywheel.setTarget(2000.0);
 
         //hood
         else if (gamepad1.dpadRightWasPressed())
             hood.setTarget(hood.getTarget() + 0.01);
         else if (gamepad1.dpadLeftWasPressed())
             hood.setTarget(hood.getTarget() - 0.01);
+        else if (gamepad1.xWasPressed())
+            hood.setTarget(0.5);
 
         //transfer
         else if (gamepad1.rightBumperWasPressed())

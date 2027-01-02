@@ -27,8 +27,8 @@ public class Transfer {
     }
     Mode mode;
 
-    double IDLE = 1000;
-    double ACTIVE = 1800;
+    double IDLE = 500;
+    double ACTIVE = 2700;
     final double OUT = -2000;
 
     double target;
@@ -45,7 +45,7 @@ public class Transfer {
         motor.setEncoderMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         motor.setZeroPowerBehaviour(DcMotor.ZeroPowerBehavior.FLOAT);
         motor.setDirection(DcMotorSimple.Direction.REVERSE);
-        pidf = new PIDFController(0.9, 0, 0, 1.0);
+        pidf = new PIDFController(0.5, 0, 0, 1.0);
 
         //commands
         cmdStop = instant(this::stop);
